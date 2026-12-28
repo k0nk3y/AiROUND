@@ -764,7 +764,7 @@ footer a{color:var(--mut)}
 "use strict";
 /* ---------- szövegek ---------- */
 var TX={
-hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés",mock:"Mintarepülés",gps:"Saját helyzet (autó)",tts:"Felolvasás",ttsd:"Leírással",ttson:"Felolvasás bekapcsolva.",novoice:"Nincs magyar hang ezen az eszközön. Telepíts egyet a rendszer hangbeállításaiban.",px:"Közvetítő (proxy)",planb:"Útvonal A→B",pa:"Honnan (város, cím vagy koordináta)",pb:"Hová (város, cím vagy koordináta)",pcar:"Autó",pbike:"Kerékpár",pfoot:"Gyalog",pline:"Légvonal",pgo:"Tervezés",planning:"Útvonal tervezése…",geonf:"Nem találom ezt a helyet: ",routeerr:"Az útvonaltervező nem érhető el, vagy nincs útvonal. Próbáld légvonallal.",hr:"ó",here:"Saját helyzet beillesztése",plangps:"A helyzeted nem érhető el.",wait:"Várom az irányt: indulj el, vagy mozogj legalább néhány métert.",gpsdeny:"A helymeghatározás nem engedélyezett vagy nem elérhető. Engedélyezd a böngészőben (HTTPS-címen működik).",kmh:"km/h",you:"saját helyzet",stop:"Leállítás",lang:"Nyelv",w:"Sáv ±",h:"Előre",t:"Fontosság",fol:"Középen tart",sat:"Műhold",
+hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés",mock:"Mintarepülés",gps:"Saját helyzet (autó)",stale:"Az adatforrás most nem válaszol, újrapróbálom.",tts:"Felolvasás",ttsd:"Leírással",ttson:"Felolvasás bekapcsolva.",novoice:"Nincs magyar hang ezen az eszközön. Telepíts egyet a rendszer hangbeállításaiban.",px:"Közvetítő (proxy)",planb:"Útvonal A→B",pa:"Honnan (város, cím vagy koordináta)",pb:"Hová (város, cím vagy koordináta)",pcar:"Autó",pbike:"Kerékpár",pfoot:"Gyalog",pline:"Légvonal",pgo:"Tervezés",planning:"Útvonal tervezése…",geonf:"Nem találom ezt a helyet: ",routeerr:"Az útvonaltervező nem érhető el, vagy nincs útvonal. Próbáld légvonallal.",hr:"ó",here:"Saját helyzet beillesztése",plangps:"A helyzeted nem érhető el.",wait:"Várom az irányt: indulj el, vagy mozogj legalább néhány métert.",gpsdeny:"A helymeghatározás nem engedélyezett vagy nem elérhető. Engedélyezd a böngészőben (HTTPS-címen működik).",kmh:"km/h",you:"saját helyzet",stop:"Leállítás",lang:"Nyelv",w:"Sáv ±",h:"Előre",t:"Fontosság",fol:"Középen tart",sat:"Műhold",
  empty:"Írj be egy hívójelet vagy rendszámot, vagy próbáld ki a mintarepülést.",loading:"Látnivalók keresése…",none:"Nincs találat a sávban. Próbáld nagyobb sávval vagy alacsonyabb fontossággal.",
  notfound:"Nem található ilyen gép. Lehet, hogy nem ad ADS-B jelet, vagy rossz a hívójel.",neterr:"A lekérés nem sikerült (hálózat vagy az ADS-B szolgáltatás).",
  lost:"Elveszett a jel",alt:"magasság",gs:"sebesség",trk:"irány",age:"adat kora",ground:"a földön",
@@ -772,7 +772,7 @@ hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés
  sample:"Mintaadat (nem valódi gép, a látnivalók példák)",wiki:"Wikipédia",more:"Tovább a Wikipédián",close:"×",
  src:"Adatok: ADS-B – adsb.lol, adsb.fi, adsb.one, helyek – Wikipédia (CC BY-SA), térkép – © OpenStreetMap, Esri, útvonal – OSRM, helykeresés – Nominatim. A pálya becslés: az aktuális irányból vetítve, kanyarokat nem ismer. Nem navigációs eszköz.",
  poi:"látnivaló",tick:"frissítés"},
-en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",mock:"Sample flight",gps:"My position (car)",tts:"Read aloud",ttsd:"With description",ttson:"Read-aloud is on.",novoice:"No English voice on this device. Install one in the system voice settings.",px:"Relay (proxy)",planb:"Route A→B",pa:"From (city, address or coordinates)",pb:"To (city, address or coordinates)",pcar:"Car",pbike:"Bike",pfoot:"On foot",pline:"Straight line",pgo:"Plan",planning:"Planning route…",geonf:"Cannot find this place: ",routeerr:"The route planner is unavailable or there is no route. Try the straight line.",hr:"h",here:"Insert my position",plangps:"Your position is not available.",wait:"Waiting for a heading: start moving, or move a few metres.",gpsdeny:"Location is not allowed or not available. Allow it in the browser (works on an HTTPS address).",kmh:"km/h",you:"my position",stop:"Stop",lang:"Language",w:"Width ±",h:"Ahead",t:"Importance",fol:"Keep centred",sat:"Satellite",
+en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",mock:"Sample flight",gps:"My position (car)",stale:"The data source is not responding, retrying.",tts:"Read aloud",ttsd:"With description",ttson:"Read-aloud is on.",novoice:"No English voice on this device. Install one in the system voice settings.",px:"Relay (proxy)",planb:"Route A→B",pa:"From (city, address or coordinates)",pb:"To (city, address or coordinates)",pcar:"Car",pbike:"Bike",pfoot:"On foot",pline:"Straight line",pgo:"Plan",planning:"Planning route…",geonf:"Cannot find this place: ",routeerr:"The route planner is unavailable or there is no route. Try the straight line.",hr:"h",here:"Insert my position",plangps:"Your position is not available.",wait:"Waiting for a heading: start moving, or move a few metres.",gpsdeny:"Location is not allowed or not available. Allow it in the browser (works on an HTTPS address).",kmh:"km/h",you:"my position",stop:"Stop",lang:"Language",w:"Width ±",h:"Ahead",t:"Importance",fol:"Keep centred",sat:"Satellite",
  empty:"Enter a callsign or registration, or try the sample flight.",loading:"Looking for sights…",none:"Nothing found in the corridor. Try a wider corridor or lower importance.",
  notfound:"No such aircraft found. It may not transmit ADS-B, or the callsign is wrong.",neterr:"The request failed (network or the ADS-B service).",
  lost:"Signal lost",alt:"altitude",gs:"speed",trk:"track",age:"data age",ground:"on the ground",
@@ -850,6 +850,7 @@ function pickAc(j){var a=(j&&j.ac)||[];a=a.filter(function(x){return typeof x.la
  a.sort(function(p,q){return (p.seen_pos||0)-(q.seen_pos||0)});return a[0]||null}
 var IATA={SK:"SAS",FR:"RYR",W6:"WZZ",LH:"DLH",BA:"BAW",U2:"EZY",KL:"KLM",AF:"AFR",OS:"AUA",LO:"LOT",TK:"THY",LX:"SWR",AZ:"ITY",IB:"IBE",VY:"VLG",EW:"EWG",DY:"NOZ",EK:"UAE",QR:"QTR",AA:"AAL",UA:"UAL",DL:"DAL",AY:"FIN",SN:"BEL",TP:"TAP",A3:"AEE",LS:"EXS",TO:"TVF",HV:"TRA",PC:"PGT",VF:"VLG",EI:"EIN",WF:"WIF",DS:"EZS",EN:"DLA",QS:"TVS",OU:"CTN",JU:"ASL",RO:"ROT",FB:"LZB",BT:"BTI",KM:"AMC",SU:"AFL",TG:"THA",SQ:"SIA",QF:"QFA",EY:"ETD",MS:"MSR",AC:"ACA",LY:"ELY",TU:"TAR",AT:"RAM"};
 function cands(q){var m=/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/i.exec(q.trim()),out=[];if(m&&IATA[m[1].toUpperCase()]&&!/^[A-Z]{3}\d/i.test(q))out.push(IATA[m[1].toUpperCase()]+m[2].toUpperCase());out.push(q);return out}
+var failN=0;
 async function pollLive(){
  var errs=[],BS=bases(),anyOk=false,qs=cands(query);
  for(var qi=0;qi<qs.length;qi++){var q=qs[qi],k=kind(q),path="/"+(k==="hex"?"hex":k==="reg"?"reg":"callsign")+"/"+encodeURIComponent(q);
@@ -857,10 +858,10 @@ async function pollLive(){
    try{var j=await fetchJson(BS[i]+path);anyOk=true;var a=pickAc(j);
     if(!a)break;
     var g=a.alt_baro;
-    lastOk=Date.now();setAc({lat:a.lat,lon:a.lon,trk:(a.track!=null?a.track:(ac?ac.trk:0)),gs:a.gs||0,alt:(g==="ground"?0:(typeof g==="number"?g:(a.alt_geom||0))),ground:g==="ground",
+    failN=0;lastOk=Date.now();setAc({lat:a.lat,lon:a.lon,trk:(a.track!=null?a.track:(ac?ac.trk:0)),gs:a.gs||0,alt:(g==="ground"?0:(typeof g==="number"?g:(a.alt_geom||0))),ground:g==="ground",
      flight:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",hex:a.hex||"",age:a.seen_pos||0});return}
    catch(e){errs.push(BS[i].split("/")[2].replace(/^(api|opendata)\\./,"")+": "+(e&&e.message==="Failed to fetch"?"blocked/offline":(e&&e.message)||"?"))}}}
- if(ac)return;
+ if(ac){if(!anyOk)failN++;return}
  if(anyOk)setStat([["err",t("notfound")]]);else setStat([["err",t("neterr")],["m",esc(errs.join(" · "))]])}
 
 /* ---------- mintarepülés ---------- */
@@ -959,6 +960,7 @@ function statLine(){if(!ac||mode==="plan")return;var a=Math.round((Date.now()-la
  parts.push(["m",t("alt")+": <b>"+(ac.ground?t("ground"):Math.round(ac.alt/100)*100+" ft")+"</b>"]);
  parts.push(["m",t("gs")+": <b>"+Math.round(ac.gs)+" kt</b>"]);parts.push(["m",t("trk")+": <b>"+Math.round(ac.trk)+"°</b>"])}
  if(mode==="live")parts.push([a>30?"wr":"okc",t("age")+": "+Math.round(ac.age+a)+" s"]);else if(mode==="mock")parts.push(["wr",t("sample")]);
+if(mode==="live"&&failN>=2)parts.push(["wr",t("stale")]);
 if(TTS&&noVoice)parts.push(["wr",t("novoice")]);
  setStat(parts)}
 
@@ -1063,7 +1065,7 @@ document.addEventListener("visibilitychange",function(){if(TTS&&!document.hidden
 /* ---------- vezérlés ---------- */
 function ui(on){$("stop").style.display=on?"":"none"}
 function stopAll(){said={};speakQ=0;try{if(ttsOk())speechSynthesis.cancel()}catch(e){}planTok++;if(gPlan)gPlan.clearLayers();if(timer)clearInterval(timer);timer=null;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch)}gpsWatch=null;mode=null;polling=false;queue=[];fillOpts()}
-function startLive(){var q=normQ($("q").value);if(!q)return;stopAll();query=q;mode="live";ac=null;hist=[];pois={};cells={};if(gAc){map.removeLayer(gAc);gAc=null}
+function startLive(){var q=normQ($("q").value);if(!q)return;stopAll();failN=0;query=q;mode="live";ac=null;hist=[];pois={};cells={};if(gAc){map.removeLayer(gAc);gAc=null}
  setStat([["m","…"]]);ui(true);tickLive();timer=setInterval(tickLive,8000);
  try{history.replaceState(null,"","?q="+encodeURIComponent(q))}catch(e){}}
 async function tickLive(){if(polling)return;polling=true;try{await pollLive()}finally{polling=false}}
