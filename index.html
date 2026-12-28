@@ -858,8 +858,8 @@ async function pollLive(){
    try{var j=await fetchJson(BS[i]+path);anyOk=true;var a=pickAc(j);
     if(!a)break;
     var g=a.alt_baro;
-    failN=0;lastOk=Date.now();setAc({lat:a.lat,lon:a.lon,trk:(a.track!=null?a.track:(ac?ac.trk:0)),gs:a.gs||0,alt:(g==="ground"?0:(typeof g==="number"?g:(a.alt_geom||0))),ground:g==="ground",
-     flight:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",hex:a.hex||"",age:a.seen_pos||0});return}
+    failN=0;lastOk=Date.now();var smp={lat:a.lat,lon:a.lon,trk:(a.track!=null?a.track:(ac?ac.trk:0)),gs:a.gs||0,alt:(g==="ground"?0:(typeof g==="number"?g:(a.alt_geom||0))),ground:g==="ground",
+     flight:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",hex:a.hex||"",age:a.seen_pos||0};smp.t0=Date.now()-(smp.age*1000);base=smp;setAc(smp);drTick();return}
    catch(e){errs.push(BS[i].split("/")[2].replace(/^(api|opendata)\\./,"")+": "+(e&&e.message==="Failed to fetch"?"blocked/offline":(e&&e.message)||"?"))}}}
  if(ac){if(!anyOk)failN++;return}
  if(anyOk)setStat([["err",t("notfound")]]);else setStat([["err",t("neterr")],["m",esc(errs.join(" · "))]])}
@@ -942,7 +942,12 @@ async function selectPoi(id,scroll){selId=id;var p=mode==="mock"?mockPois.filter
   var q=document.createElement("p");q.appendChild(a);body.appendChild(q)}catch(e){body.innerHTML="";var pe=document.createElement("p");pe.textContent=t("neterr");body.appendChild(pe)}}
 
 /* ---------- gép kirajzolása ---------- */
-function setAc(a){ac=a;hist.push([a.lat,a.lon]);if(hist.length>400)hist.shift();draw();ensureCells();renderList();statLine();ttsCheck()}
+function setAc(a,syn){ac=a;if(!syn){hist.push([a.lat,a.lon]);if(hist.length>400)hist.shift()}draw();if(!syn)ensureCells();renderList();statLine();ttsCheck()}
+/* a gép becsült mozgása két adatpont között (irány és sebesség alapján) */
+var base=null;
+function drTick(){if(mode!=="live"||!base||base.ground||base.gs<20)return;var el=(Date.now()-base.t0)/1000;if(el<1||el>180)return;
+ var p=dest(base.lat,base.lon,base.trk,base.gs*1.852/3600*el);var c={};for(var k in base)c[k]=base[k];c.lat=p[0];c.lon=p[1];c.syn=true;setAc(c,true)}
+setInterval(drTick,1000);
 function draw(){if(!ac)return;if(mode==="plan"){drawPlan(false);return}var ll=[ac.lat,ac.lon];
  var ic=isG()?carIcon(ac.trk||0):planeIcon(ac.trk);
  if(!gAc){gAc=L.marker(ll,{icon:ic,zIndexOffset:1000}).addTo(map);map.setView(ll,isG()?13:8)}else{gAc.setLatLng(ll);gAc.setIcon(ic)}
@@ -951,7 +956,7 @@ function draw(){if(!ac)return;if(mode==="plan"){drawPlan(false);return}var ll=[a
  for(var i=1;i<=n;i++){var al=Math.min(HK(),i*ds);pts.push(dest(ac.lat,ac.lon,ac.trk,al))}
  gPath.setLatLngs(pts);
  for(var j=0;j<pts.length;j++){var al2=Math.min(HK(),j*ds);var c=dest(ac.lat,ac.lon,ac.trk,al2);left.push(dest(c[0],c[1],(ac.trk+270)%360,WK()));right.push(dest(c[0],c[1],(ac.trk+90)%360,WK()))}
- gCor.setLatLngs(left.concat(right.reverse()));gTrail.setLatLngs(hist);
+ gCor.setLatLngs(left.concat(right.reverse()));gTrail.setLatLngs(ac.syn?hist.concat([ll]):hist);
  if(follow)map.panTo(ll,{animate:true,duration:.6})}
 function setStat(parts){$("stat").innerHTML=parts.map(function(p){return "<span class='"+p[0]+"'>"+p[1]+"</span>"}).join("")}
 function statLine(){if(!ac||mode==="plan")return;var a=Math.round((Date.now()-lastOk)/1000),parts=[];
@@ -1065,8 +1070,8 @@ document.addEventListener("visibilitychange",function(){if(TTS&&!document.hidden
 /* ---------- vezérlés ---------- */
 function ui(on){$("stop").style.display=on?"":"none"}
 function stopAll(){said={};speakQ=0;try{if(ttsOk())speechSynthesis.cancel()}catch(e){}planTok++;if(gPlan)gPlan.clearLayers();if(timer)clearInterval(timer);timer=null;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch)}gpsWatch=null;mode=null;polling=false;queue=[];fillOpts()}
-function startLive(){var q=normQ($("q").value);if(!q)return;stopAll();failN=0;query=q;mode="live";ac=null;hist=[];pois={};cells={};if(gAc){map.removeLayer(gAc);gAc=null}
- setStat([["m","…"]]);ui(true);tickLive();timer=setInterval(tickLive,8000);
+function startLive(){var q=normQ($("q").value);if(!q)return;stopAll();failN=0;base=null;query=q;mode="live";ac=null;hist=[];pois={};cells={};if(gAc){map.removeLayer(gAc);gAc=null}
+ setStat([["m","…"]]);ui(true);tickLive();timer=setInterval(tickLive,15000);
  try{history.replaceState(null,"","?q="+encodeURIComponent(q))}catch(e){}}
 async function tickLive(){if(polling)return;polling=true;try{await pollLive()}finally{polling=false}}
 $("go").onclick=startLive;$("q").addEventListener("keydown",function(e){if(e.key==="Enter")startLive()});
