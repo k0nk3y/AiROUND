@@ -688,6 +688,20 @@ button.on{outline:2px solid var(--acc)}
 #plan{display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
 #plan.open{display:flex}#plan input{text-transform:none;flex:1 1 150px}#plan input[type=number]{flex:none;width:84px}#plan label{display:flex;align-items:center;gap:5px;color:var(--mut);font-size:13px}
 .ab{background:#ff4fd8;color:#fff;font-weight:700;border:2px solid #fff;border-radius:50%;width:26px;height:26px;line-height:22px;text-align:center;font-size:13px}
+#hud{position:absolute;left:10px;top:10px;z-index:800;pointer-events:none;width:min(390px,calc(100% - 70px));padding:10px 12px 9px;border:1px solid rgba(124,255,178,.32);border-radius:12px;background:rgba(6,16,28,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 24px rgba(0,0,0,.45);color:#cfe;display:none}
+#hud .h1{display:flex;align-items:baseline;gap:8px;min-width:0}
+#hud #hcs{font-size:20px;letter-spacing:1.5px;color:#fff;white-space:nowrap}
+#hud #hty{font-size:12px;color:#8fb0cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud #hlive{margin-left:auto;font-weight:700;font-size:11px;letter-spacing:.8px;padding:3px 8px;border-radius:99px;background:rgba(95,211,141,.16);color:#5fd38d;white-space:nowrap}
+#hud #hlive.w{background:rgba(255,179,71,.18);color:#ffb347}
+#hud .hr{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:8px}
+#hud .hr small{display:block;font-size:10px;letter-spacing:1.2px;color:#7fa7c9}
+#hud .hr b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;color:#7cffb2;text-shadow:0 0 10px rgba(124,255,178,.4);white-space:nowrap}
+#hud .hr em{font-style:normal;font-size:12px;color:#8fb0cf;white-space:nowrap}
+#hud svg{display:block;width:100%;height:36px;margin-top:6px}
+#hud #hnext{margin-top:3px;font-size:13px;color:#e8f0fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud #hnext i{font-style:normal;color:#ffcf66}
+@media(max-width:560px){#hud{left:6px;top:6px;width:calc(100% - 64px);padding:7px 9px}#hud #hcs{font-size:17px}#hud .hr b{font-size:20px}#hud svg{height:30px}}
 #stat{padding:6px 10px;font-size:13px;background:var(--bg);border-bottom:1px solid var(--line);min-height:30px;display:flex;flex-wrap:wrap;gap:4px 14px}
 #stat b{color:var(--tx)} #stat .m{color:var(--mut)}
 #stat .err{color:var(--bad)} #stat .okc{color:var(--ok)} #stat .wr{color:var(--warn)}
@@ -764,7 +778,7 @@ footer a{color:var(--mut)}
 "use strict";
 /* ---------- szövegek ---------- */
 var TX={
-hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés",mock:"Mintarepülés",gps:"Saját helyzet (autó)",stale:"Az adatforrás most nem válaszol, újrapróbálom.",tts:"Felolvasás",ttsd:"Leírással",ttson:"Felolvasás bekapcsolva.",novoice:"Nincs magyar hang ezen az eszközön. Telepíts egyet a rendszer hangbeállításaiban.",px:"Közvetítő (proxy)",planb:"Útvonal A→B",pa:"Honnan (város, cím vagy koordináta)",pb:"Hová (város, cím vagy koordináta)",pcar:"Autó",pbike:"Kerékpár",pfoot:"Gyalog",pline:"Légvonal",pgo:"Tervezés",planning:"Útvonal tervezése…",geonf:"Nem találom ezt a helyet: ",routeerr:"Az útvonaltervező nem érhető el, vagy nincs útvonal. Próbáld légvonallal.",hr:"ó",here:"Saját helyzet beillesztése",plangps:"A helyzeted nem érhető el.",wait:"Várom az irányt: indulj el, vagy mozogj legalább néhány métert.",gpsdeny:"A helymeghatározás nem engedélyezett vagy nem elérhető. Engedélyezd a böngészőben (HTTPS-címen működik).",kmh:"km/h",you:"saját helyzet",stop:"Leállítás",lang:"Nyelv",w:"Sáv ±",h:"Előre",t:"Fontosság",fol:"Középen tart",sat:"Műhold",
+hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés",mock:"Mintarepülés",gps:"Saját helyzet (autó)",hAlt:"MAGASSÁG",hSpd:"SEBESSÉG",hTrk:"IRÁNY",hNext:"KÖVETKEZŐ",hLive:"ÉLŐ",hData:"ADAT",hDemo:"MINTA",hGps:"GPS",hNone:"nincs találat előtted",stale:"Az adatforrás most nem válaszol, újrapróbálom.",tts:"Felolvasás",ttsd:"Leírással",ttson:"Felolvasás bekapcsolva.",novoice:"Nincs magyar hang ezen az eszközön. Telepíts egyet a rendszer hangbeállításaiban.",px:"Közvetítő (proxy)",planb:"Útvonal A→B",pa:"Honnan (város, cím vagy koordináta)",pb:"Hová (város, cím vagy koordináta)",pcar:"Autó",pbike:"Kerékpár",pfoot:"Gyalog",pline:"Légvonal",pgo:"Tervezés",planning:"Útvonal tervezése…",geonf:"Nem találom ezt a helyet: ",routeerr:"Az útvonaltervező nem érhető el, vagy nincs útvonal. Próbáld légvonallal.",hr:"ó",here:"Saját helyzet beillesztése",plangps:"A helyzeted nem érhető el.",wait:"Várom az irányt: indulj el, vagy mozogj legalább néhány métert.",gpsdeny:"A helymeghatározás nem engedélyezett vagy nem elérhető. Engedélyezd a böngészőben (HTTPS-címen működik).",kmh:"km/h",you:"saját helyzet",stop:"Leállítás",lang:"Nyelv",w:"Sáv ±",h:"Előre",t:"Fontosság",fol:"Középen tart",sat:"Műhold",
  empty:"Írj be egy hívójelet vagy rendszámot, vagy próbáld ki a mintarepülést.",loading:"Látnivalók keresése…",none:"Nincs találat a sávban. Próbáld nagyobb sávval vagy alacsonyabb fontossággal.",
  notfound:"Nem található ilyen gép. Lehet, hogy nem ad ADS-B jelet, vagy rossz a hívójel.",neterr:"A lekérés nem sikerült (hálózat vagy az ADS-B szolgáltatás).",
  lost:"Elveszett a jel",alt:"magasság",gs:"sebesség",trk:"irány",age:"adat kora",ground:"a földön",
@@ -772,7 +786,7 @@ hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés
  sample:"Mintaadat (nem valódi gép, a látnivalók példák)",wiki:"Wikipédia",more:"Tovább a Wikipédián",close:"×",
  src:"Adatok: ADS-B – adsb.lol, adsb.fi, adsb.one, helyek – Wikipédia (CC BY-SA), térkép – © OpenStreetMap, Esri, útvonal – OSRM, helykeresés – Nominatim. A pálya becslés: az aktuális irányból vetítve, kanyarokat nem ismer. Nem navigációs eszköz.",
  poi:"látnivaló",tick:"frissítés"},
-en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",mock:"Sample flight",gps:"My position (car)",stale:"The data source is not responding, retrying.",tts:"Read aloud",ttsd:"With description",ttson:"Read-aloud is on.",novoice:"No English voice on this device. Install one in the system voice settings.",px:"Relay (proxy)",planb:"Route A→B",pa:"From (city, address or coordinates)",pb:"To (city, address or coordinates)",pcar:"Car",pbike:"Bike",pfoot:"On foot",pline:"Straight line",pgo:"Plan",planning:"Planning route…",geonf:"Cannot find this place: ",routeerr:"The route planner is unavailable or there is no route. Try the straight line.",hr:"h",here:"Insert my position",plangps:"Your position is not available.",wait:"Waiting for a heading: start moving, or move a few metres.",gpsdeny:"Location is not allowed or not available. Allow it in the browser (works on an HTTPS address).",kmh:"km/h",you:"my position",stop:"Stop",lang:"Language",w:"Width ±",h:"Ahead",t:"Importance",fol:"Keep centred",sat:"Satellite",
+en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",mock:"Sample flight",gps:"My position (car)",hAlt:"ALTITUDE",hSpd:"GROUND SPEED",hTrk:"TRACK",hNext:"NEXT",hLive:"LIVE",hData:"DATA",hDemo:"DEMO",hGps:"GPS",hNone:"nothing ahead",stale:"The data source is not responding, retrying.",tts:"Read aloud",ttsd:"With description",ttson:"Read-aloud is on.",novoice:"No English voice on this device. Install one in the system voice settings.",px:"Relay (proxy)",planb:"Route A→B",pa:"From (city, address or coordinates)",pb:"To (city, address or coordinates)",pcar:"Car",pbike:"Bike",pfoot:"On foot",pline:"Straight line",pgo:"Plan",planning:"Planning route…",geonf:"Cannot find this place: ",routeerr:"The route planner is unavailable or there is no route. Try the straight line.",hr:"h",here:"Insert my position",plangps:"Your position is not available.",wait:"Waiting for a heading: start moving, or move a few metres.",gpsdeny:"Location is not allowed or not available. Allow it in the browser (works on an HTTPS address).",kmh:"km/h",you:"my position",stop:"Stop",lang:"Language",w:"Width ±",h:"Ahead",t:"Importance",fol:"Keep centred",sat:"Satellite",
  empty:"Enter a callsign or registration, or try the sample flight.",loading:"Looking for sights…",none:"Nothing found in the corridor. Try a wider corridor or lower importance.",
  notfound:"No such aircraft found. It may not transmit ADS-B, or the callsign is wrong.",neterr:"The request failed (network or the ADS-B service).",
  lost:"Signal lost",alt:"altitude",gs:"speed",trk:"track",age:"data age",ground:"on the ground",
@@ -826,7 +840,7 @@ function fillOpts(){var g=isG(),pl=isP(),W=pl?[1,2,3,5,10,15,25]:g?[1,2,3,5,10]:
  $("w").value=pl?P.w:g?G.w:S.w;$("h").value=g?G.h:S.h;$("uw").textContent="km";$("uh").textContent=g?"km":"NM"}
 
 /* ---------- térkép ---------- */
-var map=L.map("map",{zoomControl:true,attributionControl:true}).setView([47.5,19.0],6);
+var map=L.map("map",{zoomControl:false,attributionControl:true}).setView([47.5,19.0],6);L.control.zoom({position:"topright"}).addTo(map);
 var osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"});
 var esri=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri, Maxar, Earthstar Geographics"});
 osm.addTo(map);var satOn=false;
@@ -859,7 +873,7 @@ async function pollLive(){
     if(!a)break;
     var g=a.alt_baro;
     failN=0;lastOk=Date.now();var smp={lat:a.lat,lon:a.lon,trk:(a.track!=null?a.track:(ac?ac.trk:0)),gs:a.gs||0,alt:(g==="ground"?0:(typeof g==="number"?g:(a.alt_geom||0))),ground:g==="ground",
-     flight:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",hex:a.hex||"",age:a.seen_pos||0};smp.t0=Date.now()-(smp.age*1000);base=smp;setAc(smp);drTick();return}
+     flight:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",hex:a.hex||"",age:a.seen_pos||0,vr:(a.baro_rate!=null?a.baro_rate:(a.geom_rate||0))};smp.t0=Date.now()-(smp.age*1000);base=smp;setAc(smp);drTick();return}
    catch(e){errs.push(BS[i].split("/")[2].replace(/^(api|opendata)\\./,"")+": "+(e&&e.message==="Failed to fetch"?"blocked/offline":(e&&e.message)||"?"))}}}
  if(ac){if(!anyOk)failN++;return}
  if(anyOk)setStat([["err",t("notfound")]]);else setStat([["err",t("neterr")],["m",esc(errs.join(" · "))]])}
@@ -958,8 +972,9 @@ function draw(){if(!ac)return;if(mode==="plan"){drawPlan(false);return}var ll=[a
  for(var j=0;j<pts.length;j++){var al2=Math.min(HK(),j*ds);var c=dest(ac.lat,ac.lon,ac.trk,al2);left.push(dest(c[0],c[1],(ac.trk+270)%360,WK()));right.push(dest(c[0],c[1],(ac.trk+90)%360,WK()))}
  gCor.setLatLngs(left.concat(right.reverse()));gTrail.setLatLngs(ac.syn?hist.concat([ll]):hist);
  if(follow)map.panTo(ll,{animate:true,duration:.6})}
-function setStat(parts){$("stat").innerHTML=parts.map(function(p){return "<span class='"+p[0]+"'>"+p[1]+"</span>"}).join("")}
-function statLine(){if(!ac||mode==="plan")return;var a=Math.round((Date.now()-lastOk)/1000),parts=[];
+var hudOn=false;
+function setStat(parts){if(hudOn)parts=parts.filter(function(p){return p[0]==="err"||p[0]==="wr"});$("stat").style.display=(hudOn&&!parts.length)?"none":"";$("stat").innerHTML=parts.map(function(p){return "<span class='"+p[0]+"'>"+p[1]+"</span>"}).join("")}
+function statLine(){if(!ac||mode==="plan"){hudHide();return}hudUpdate();var a=Math.round((Date.now()-lastOk)/1000),parts=[];
  parts.push(["", "<b>"+(isG()?t("you"):(ac.flight||ac.reg||ac.hex||""))+"</b> "+(ac.type?("<span class='m'>"+ac.type+(ac.reg?" · "+ac.reg:"")+"</span>"):"")]);
  if(isG()){parts.push(["m",t("gs")+": <b>"+Math.round(ac.gs*1.852)+" "+t("kmh")+"</b>"]);parts.push(ac.nohdg?["wr",t("wait")]:["m",t("trk")+": <b>"+Math.round(ac.trk)+"°</b>"])}else{
  parts.push(["m",t("alt")+": <b>"+(ac.ground?t("ground"):Math.round(ac.alt/100)*100+" ft")+"</b>"]);
@@ -1036,6 +1051,34 @@ async function startPlan(){var a=$("pa").value.trim(),b=$("pb").value.trim(),pf=
   $("plan").classList.remove("open");drawPlan(true);planStat();ensureCells();renderList();
   try{history.replaceState(null,"","?a="+encodeURIComponent(a)+"&b="+encodeURIComponent(b)+"&p="+pf)}catch(e){}}
  catch(e){if(tok!==planTok)return;ac=null;setStat([["err",e&&e.message==="geonf"?t("geonf")+esc(e.q):(pf==="line"?t("neterr"):t("routeerr"))]]);renderList()}}
+/* ---------- HUD ---------- */
+var hudEl=document.createElement("div");hudEl.id="hud";
+hudEl.innerHTML='<div class="h1"><b id="hcs"></b><span id="hty"></span><span id="hlive"></span></div><div class="hr"><div><small id="hl1"></small><b id="hv1"></b><em id="hs1"></em></div><div><small id="hl2"></small><b id="hv2"></b><em id="hs2"></em></div><div><small id="hl3"></small><b id="hv3"></b><em id="hs3"></em></div></div><svg id="htape" viewBox="0 0 300 36" preserveAspectRatio="xMidYMid meet"></svg><div id="hnext"></div>';
+map.getContainer().appendChild(hudEl);if(window.L&&L.DomEvent){L.DomEvent.disableClickPropagation(hudEl)}
+var COMP={hu:["É","ÉÉK","ÉK","KÉK","K","KDK","DK","DDK","D","DDNy","DNy","NyDNy","Ny","NyÉNy","ÉNy","ÉÉNy"],en:["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"]};
+function compass(h){return COMP[LG][Math.round(((h%360)+360)%360/22.5)%16]}
+function nf(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function tapeSvg(h,pb){var o='<g stroke="#7cffb2" stroke-width="1.4" fill="#7fa7c9" font-size="11" font-family="Segoe UI,Arial" text-anchor="middle">',c=COMP[LG];
+ for(var d=Math.floor((h-52)/5)*5;d<=h+52;d+=5){var x=150+(d-h)*3,dd=((d%360)+360)%360,big=dd%10===0;o+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+(big?17:22)+'" y2="29" opacity="'+(big?.9:.5)+'"/>';
+  if(dd%30===0&&x>14&&x<286){var lb=dd===0?c[0]:dd===90?c[4]:dd===180?c[8]:dd===270?c[12]:String(dd/10);o+='<text x="'+x.toFixed(1)+'" y="13" stroke="none" fill="'+(dd%90===0?"#fff":"#7fa7c9")+'" font-weight="'+(dd%90===0?700:400)+'">'+lb+'</text>'}}
+ o+='</g>';
+ if(pb!=null){var df=((pb-h+540)%360)-180;if(Math.abs(df)<=50){var px=150+df*3;o+='<path d="M'+px+' 29l5 5-5 5-5-5z" fill="#ffcf66" stroke="#0b1424" stroke-width="1"/>'}}
+ return o+'<path d="M150 31l-6 6h12z" fill="#fff"/>'}
+function hudHide(){hudOn=false;hudEl.style.display="none"}
+function hudUpdate(){if(!ac||mode==="plan")return hudHide();hudOn=true;hudEl.style.display="block";var g=isG(),a=Math.round((Date.now()-lastOk)/1000),age=Math.round((ac.age||0)+a);
+ $("hcs").textContent=g?t("you"):(ac.flight||ac.reg||ac.hex||"–");$("hty").textContent=g?"":((ac.type||"")+(ac.reg?" · "+ac.reg:""));
+ var lv=$("hlive");if(mode==="mock"){lv.textContent=t("hDemo");lv.className="w"}else if(g){lv.textContent=t("hGps");lv.className=""}else{var stale=age>30||failN>=2;lv.textContent=stale?t("hData")+" "+age+" s":t("hLive");lv.className=stale?"w":""}
+ var hd=ac.nohdg?null:ac.trk;
+ if(g){$("hl1").textContent=t("hSpd");$("hv1").textContent=nf(ac.gs*1.852);$("hs1").textContent="km/h";$("hl2").textContent=t("hTrk");$("hv2").textContent=hd==null?"–":Math.round(hd)+"°";$("hs2").textContent=hd==null?"":compass(hd);$("hl3").textContent="";$("hv3").textContent="";$("hs3").textContent=""}
+ else{var alt=ac.ground?0:Math.round(ac.alt/100)*100,vr=ac.vr||0;$("hl1").textContent=t("hAlt");$("hv1").textContent=ac.ground?t("ground"):nf(alt);$("hs1").textContent=(ac.ground?"":"ft · "+nf(alt*0.3048)+" m")+(Math.abs(vr)>=200?"  "+(vr>0?"▲":"▼")+nf(Math.abs(vr)):"");
+  $("hl2").textContent=t("hSpd");$("hv2").textContent=nf(ac.gs);$("hs2").textContent="kt · "+nf(ac.gs*1.852)+" km/h";
+  $("hl3").textContent=t("hTrk");$("hv3").textContent=Math.round(ac.trk)+"°";$("hs3").textContent=compass(ac.trk)}
+ var its=collect().filter(function(i){return i.along>=-0.05}),nx=its[0],pb=null,hn=$("hnext");
+ if(nx){pb=brg(ac.lat,ac.lon,nx.p.lat,nx.p.lon);var dd=g?(nx.along<1?Math.round(nx.along*10)*100+" m":(nx.along<10?nx.along.toFixed(1):Math.round(nx.along))+" km"):Math.round(nx.along/1.852)+" NM",et=(g&&ac.gs<4)?"":(Math.round(nx.eta)<=0?t("now"):Math.round(nx.eta)+" "+t("min")+" · ");
+  hn.innerHTML=t("hNext")+" ▸ <b></b> <i></i>";hn.querySelector("b").textContent=nx.p.title;hn.querySelector("i").textContent=et+dd}
+ else hn.textContent=ac.nohdg?t("wait"):(loadingNow()?t("loading"):t("hNone"));
+ if(hd==null)$("htape").innerHTML="";else $("htape").innerHTML=tapeSvg(hd,pb)}
+function loadingNow(){return inflight>0||queue.length>0}
 /* ---------- felolvasás ---------- */
 var TTS=false,TTSD=true,said={},speakQ=0,wake=null,noVoice=false;
 try{TTS=localStorage.getItem("ag_tts")==="1";TTSD=localStorage.getItem("ag_ttsd")!=="0"}catch(e){}
@@ -1069,7 +1112,7 @@ function ttsSet(on){TTS=on;try{localStorage.setItem("ag_tts",on?"1":"0")}catch(e
 document.addEventListener("visibilitychange",function(){if(TTS&&!document.hidden&&navigator.wakeLock&&!wake){navigator.wakeLock.request("screen").then(function(w){wake=w}).catch(function(){})}});
 /* ---------- vezérlés ---------- */
 function ui(on){$("stop").style.display=on?"":"none"}
-function stopAll(){said={};speakQ=0;try{if(ttsOk())speechSynthesis.cancel()}catch(e){}planTok++;if(gPlan)gPlan.clearLayers();if(timer)clearInterval(timer);timer=null;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch)}gpsWatch=null;mode=null;polling=false;queue=[];fillOpts()}
+function stopAll(){hudHide();said={};speakQ=0;try{if(ttsOk())speechSynthesis.cancel()}catch(e){}planTok++;if(gPlan)gPlan.clearLayers();if(timer)clearInterval(timer);timer=null;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch)}gpsWatch=null;mode=null;polling=false;queue=[];fillOpts()}
 function startLive(){var q=normQ($("q").value);if(!q)return;stopAll();failN=0;base=null;query=q;mode="live";ac=null;hist=[];pois={};cells={};if(gAc){map.removeLayer(gAc);gAc=null}
  setStat([["m","…"]]);ui(true);tickLive();timer=setInterval(tickLive,15000);
  try{history.replaceState(null,"","?q="+encodeURIComponent(q))}catch(e){}}
