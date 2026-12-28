@@ -10,7 +10,7 @@ export default {
     if (hit) return new Response(hit.body, { headers: { ...cors, "content-type": "application/json" } });
     // adsb.lol first (retried: 429 is usually short-lived on shared addresses), then the others
     const tries = ["https://api.adsb.lol/v2", "https://api.adsb.lol/v2", "https://api.adsb.lol/v2",
-      "https://opendata.adsb.fi/api/v2", "https://api.adsb.one/v2", "https://api.airplanes.live/v2"];
+      "https://opendata.adsb.fi/api/v2", "https://api.adsb.one/v2"];
     const log = [];
     for (let i = 0; i < tries.length; i++) {
       const b = tries[i];

@@ -768,7 +768,7 @@ hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés
  lost:"Elveszett a jel",alt:"magasság",gs:"sebesség",trk:"irány",age:"adat kora",ground:"a földön",
  ahead:"előtted",under:"az útvonalodon",left:"balra",right:"jobbra",passed:"elhagytad",min:"perc",now:"most",km:"km",
  sample:"Mintaadat (nem valódi gép, a látnivalók példák)",wiki:"Wikipédia",more:"Tovább a Wikipédián",close:"×",
- src:"Adatok: ADS-B – airplanes.live / adsb.lol (nem kereskedelmi használat), helyek – Wikipédia (CC BY-SA), térkép – © OpenStreetMap, Esri, útvonal – OSRM, helykeresés – Nominatim. A pálya becslés: az aktuális irányból vetítve, kanyarokat nem ismer. Nem navigációs eszköz.",
+ src:"Adatok: ADS-B – adsb.lol, adsb.fi, adsb.one, helyek – Wikipédia (CC BY-SA), térkép – © OpenStreetMap, Esri, útvonal – OSRM, helykeresés – Nominatim. A pálya becslés: az aktuális irányból vetítve, kanyarokat nem ismer. Nem navigációs eszköz.",
  poi:"látnivaló",tick:"frissítés"},
 en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",mock:"Sample flight",gps:"My position (car)",px:"Relay (proxy)",planb:"Route A→B",pa:"From (city, address or coordinates)",pb:"To (city, address or coordinates)",pcar:"Car",pbike:"Bike",pfoot:"On foot",pline:"Straight line",pgo:"Plan",planning:"Planning route…",geonf:"Cannot find this place: ",routeerr:"The route planner is unavailable or there is no route. Try the straight line.",hr:"h",here:"Insert my position",plangps:"Your position is not available.",wait:"Waiting for a heading: start moving, or move a few metres.",gpsdeny:"Location is not allowed or not available. Allow it in the browser (works on an HTTPS address).",kmh:"km/h",you:"my position",stop:"Stop",lang:"Language",w:"Width ±",h:"Ahead",t:"Importance",fol:"Keep centred",sat:"Satellite",
  empty:"Enter a callsign or registration, or try the sample flight.",loading:"Looking for sights…",none:"Nothing found in the corridor. Try a wider corridor or lower importance.",
@@ -776,7 +776,7 @@ en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",
  lost:"Signal lost",alt:"altitude",gs:"speed",trk:"track",age:"data age",ground:"on the ground",
  ahead:"ahead",under:"on your path",left:"left",right:"right",passed:"passed",min:"min",now:"now",km:"km",
  sample:"Sample data (not a real aircraft, sights are examples)",wiki:"Wikipedia",more:"Read more on Wikipedia",close:"×",
- src:"Data: ADS-B – airplanes.live / adsb.lol (non-commercial use), places – Wikipedia (CC BY-SA), map – © OpenStreetMap, Esri, routes – OSRM, place search – Nominatim. The path is an estimate projected from the current track; it does not know about turns. Not a navigation tool.",
+ src:"Data: ADS-B – adsb.lol, adsb.fi, adsb.one, places – Wikipedia (CC BY-SA), map – © OpenStreetMap, Esri, routes – OSRM, place search – Nominatim. The path is an estimate projected from the current track; it does not know about turns. Not a navigation tool.",
  poi:"sights",tick:"update"}
 };
 var LG="hu";try{LG=localStorage.getItem("ag_lang")||((navigator.language||"hu").slice(0,2)==="hu"?"hu":"en")}catch(e){}
@@ -837,7 +837,7 @@ function planeIcon(trk){return L.divIcon({className:"plane",iconSize:[34,34],ico
  html:'<svg width="34" height="34" viewBox="0 0 24 24" style="transform:rotate('+trk+'deg)"><path d="M12 1.5c.9 0 1.5 1 1.5 2.3V9l8 4.6v2l-8-2.2v4.3l2.2 1.7v1.6L12 19.8l-3.7 1.1v-1.6l2.2-1.7v-4.3l-8 2.2v-2L10.5 9V3.8C10.5 2.5 11.1 1.5 12 1.5z" fill="#fff" stroke="#0b1424" stroke-width="1"/></svg>'})}
 
 /* ---------- ADS-B ---------- */
-var BASES=["https://api.airplanes.live/v2","https://api.adsb.lol/v2","https://opendata.adsb.fi/api/v2","https://api.adsb.one/v2"];
+var BASES=["https://api.adsb.lol/v2","https://opendata.adsb.fi/api/v2","https://api.adsb.one/v2"];
 var PX="";try{PX=localStorage.getItem("ag_px")||""}catch(e){}
 function bases(){return (PX?[PX.replace(/\/+$/,"")+"/v2"]:[]).concat(BASES)}
 function kind(q){q=q.trim();if(/^[0-9A-F]{6}$/i.test(q)&&/[0-9]/.test(q)&&!/^[A-Z]{3}\d{1,4}$/i.test(q))return "hex";if(q.indexOf("-")>0)return "reg";return "callsign"}
