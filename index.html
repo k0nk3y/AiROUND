@@ -753,6 +753,7 @@ footer a{color:var(--mut)}
 <label><span id="l_h"></span><select id="h"><option>100</option><option selected>200</option><option>350</option></select> <span id="uh">NM</span></label>
 <label><span id="l_t"></span><select id="tier"><option value="3">★★★</option><option value="2" selected>★★+</option><option value="1">★+</option><option value="0">∗</option></select></label>
 <label><span id="l_px"></span><input id="px" type="text" placeholder="https://…workers.dev" autocomplete="off" style="text-transform:none;width:200px;flex:none;padding:4px 6px;font-size:13px"></label>
+<label><span id="l_vc"></span><select id="vc"><option value="noemi"></option><option value="tamas"></option><option value="device"></option></select></label>
 <button id="ttsd"></button>
 <button id="fol" class="on"></button>
 <button id="sat"></button>
@@ -781,7 +782,7 @@ footer a{color:var(--mut)}
 "use strict";
 /* ---------- szövegek ---------- */
 var TX={
-hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés",mock:"Mintarepülés",gps:"Saját helyzet (autó)",pickpoi:"Válassz ki egy látnivalót a listából vagy a térképen.",hAlt:"MAGASSÁG",hSpd:"SEBESSÉG",hTrk:"IRÁNY",hNext:"KÖVETKEZŐ",hLive:"ÉLŐ",hData:"ADAT",hDemo:"MINTA",hGps:"GPS",hNone:"nincs találat előtted",stale:"Az adatforrás most nem válaszol, újrapróbálom.",tts:"Felolvasás",ttsd:"Leírással",ttson:"Felolvasás bekapcsolva.",novoice:"Nincs magyar hang ezen az eszközön. Telepíts egyet a rendszer hangbeállításaiban.",px:"Közvetítő (proxy)",planb:"Útvonal A→B",pa:"Honnan (város, cím vagy koordináta)",pb:"Hová (város, cím vagy koordináta)",pcar:"Autó",pbike:"Kerékpár",pfoot:"Gyalog",pline:"Légvonal",pgo:"Tervezés",planning:"Útvonal tervezése…",geonf:"Nem találom ezt a helyet: ",routeerr:"Az útvonaltervező nem érhető el, vagy nincs útvonal. Próbáld légvonallal.",hr:"ó",here:"Saját helyzet beillesztése",plangps:"A helyzeted nem érhető el.",wait:"Várom az irányt: indulj el, vagy mozogj legalább néhány métert.",gpsdeny:"A helymeghatározás nem engedélyezett vagy nem elérhető. Engedélyezd a böngészőben (HTTPS-címen működik).",kmh:"km/h",you:"saját helyzet",stop:"Leállítás",lang:"Nyelv",w:"Sáv ±",h:"Előre",t:"Fontosság",fol:"Középen tart",sat:"Műhold",
+hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés",mock:"Mintarepülés",gps:"Saját helyzet (autó)",vc:"Hang",vnoemi:"Online – Noémi",vtamas:"Online – Tamás",vdev:"Eszköz hangja",onfail:"Az online hang nem érhető el, az eszköz hangját használom.",pickpoi:"Válassz ki egy látnivalót a listából vagy a térképen.",hAlt:"MAGASSÁG",hSpd:"SEBESSÉG",hTrk:"IRÁNY",hNext:"KÖVETKEZŐ",hLive:"ÉLŐ",hData:"ADAT",hDemo:"MINTA",hGps:"GPS",hNone:"nincs találat előtted",stale:"Az adatforrás most nem válaszol, újrapróbálom.",tts:"Felolvasás",ttsd:"Leírással",ttson:"Felolvasás bekapcsolva.",novoice:"Nincs magyar hang ezen az eszközön. Telepíts egyet a rendszer hangbeállításaiban.",px:"Közvetítő (proxy)",planb:"Útvonal A→B",pa:"Honnan (város, cím vagy koordináta)",pb:"Hová (város, cím vagy koordináta)",pcar:"Autó",pbike:"Kerékpár",pfoot:"Gyalog",pline:"Légvonal",pgo:"Tervezés",planning:"Útvonal tervezése…",geonf:"Nem találom ezt a helyet: ",routeerr:"Az útvonaltervező nem érhető el, vagy nincs útvonal. Próbáld légvonallal.",hr:"ó",here:"Saját helyzet beillesztése",plangps:"A helyzeted nem érhető el.",wait:"Várom az irányt: indulj el, vagy mozogj legalább néhány métert.",gpsdeny:"A helymeghatározás nem engedélyezett vagy nem elérhető. Engedélyezd a böngészőben (HTTPS-címen működik).",kmh:"km/h",you:"saját helyzet",stop:"Leállítás",lang:"Nyelv",w:"Sáv ±",h:"Előre",t:"Fontosság",fol:"Középen tart",sat:"Műhold",
  empty:"Írj be egy hívójelet vagy rendszámot, vagy próbáld ki a mintarepülést.",loading:"Látnivalók keresése…",none:"Nincs találat a sávban. Próbáld nagyobb sávval vagy alacsonyabb fontossággal.",
  notfound:"Nem található ilyen gép. Lehet, hogy nem ad ADS-B jelet, vagy rossz a hívójel.",neterr:"A lekérés nem sikerült (hálózat vagy az ADS-B szolgáltatás).",
  lost:"Elveszett a jel",alt:"magasság",gs:"sebesség",trk:"irány",age:"adat kora",ground:"a földön",
@@ -789,7 +790,7 @@ hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés
  sample:"Mintaadat (nem valódi gép, a látnivalók példák)",wiki:"Wikipédia",more:"Tovább a Wikipédián",close:"×",
  src:"Adatok: ADS-B – adsb.lol, adsb.fi, adsb.one, helyek – Wikipédia (CC BY-SA), térkép – © OpenStreetMap, Esri, útvonal – OSRM, helykeresés – Nominatim. A pálya becslés: az aktuális irányból vetítve, kanyarokat nem ismer. Nem navigációs eszköz.",
  poi:"látnivaló",tick:"frissítés"},
-en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",mock:"Sample flight",gps:"My position (car)",pickpoi:"Pick a sight from the list or on the map.",hAlt:"ALTITUDE",hSpd:"GROUND SPEED",hTrk:"TRACK",hNext:"NEXT",hLive:"LIVE",hData:"DATA",hDemo:"DEMO",hGps:"GPS",hNone:"nothing ahead",stale:"The data source is not responding, retrying.",tts:"Read aloud",ttsd:"With description",ttson:"Read-aloud is on.",novoice:"No English voice on this device. Install one in the system voice settings.",px:"Relay (proxy)",planb:"Route A→B",pa:"From (city, address or coordinates)",pb:"To (city, address or coordinates)",pcar:"Car",pbike:"Bike",pfoot:"On foot",pline:"Straight line",pgo:"Plan",planning:"Planning route…",geonf:"Cannot find this place: ",routeerr:"The route planner is unavailable or there is no route. Try the straight line.",hr:"h",here:"Insert my position",plangps:"Your position is not available.",wait:"Waiting for a heading: start moving, or move a few metres.",gpsdeny:"Location is not allowed or not available. Allow it in the browser (works on an HTTPS address).",kmh:"km/h",you:"my position",stop:"Stop",lang:"Language",w:"Width ±",h:"Ahead",t:"Importance",fol:"Keep centred",sat:"Satellite",
+en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",mock:"Sample flight",gps:"My position (car)",vc:"Voice",vnoemi:"Online – Sonia",vtamas:"Online – Ryan",vdev:"Device voice",onfail:"The online voice is unavailable, using the device voice.",pickpoi:"Pick a sight from the list or on the map.",hAlt:"ALTITUDE",hSpd:"GROUND SPEED",hTrk:"TRACK",hNext:"NEXT",hLive:"LIVE",hData:"DATA",hDemo:"DEMO",hGps:"GPS",hNone:"nothing ahead",stale:"The data source is not responding, retrying.",tts:"Read aloud",ttsd:"With description",ttson:"Read-aloud is on.",novoice:"No English voice on this device. Install one in the system voice settings.",px:"Relay (proxy)",planb:"Route A→B",pa:"From (city, address or coordinates)",pb:"To (city, address or coordinates)",pcar:"Car",pbike:"Bike",pfoot:"On foot",pline:"Straight line",pgo:"Plan",planning:"Planning route…",geonf:"Cannot find this place: ",routeerr:"The route planner is unavailable or there is no route. Try the straight line.",hr:"h",here:"Insert my position",plangps:"Your position is not available.",wait:"Waiting for a heading: start moving, or move a few metres.",gpsdeny:"Location is not allowed or not available. Allow it in the browser (works on an HTTPS address).",kmh:"km/h",you:"my position",stop:"Stop",lang:"Language",w:"Width ±",h:"Ahead",t:"Importance",fol:"Keep centred",sat:"Satellite",
  empty:"Enter a callsign or registration, or try the sample flight.",loading:"Looking for sights…",none:"Nothing found in the corridor. Try a wider corridor or lower importance.",
  notfound:"No such aircraft found. It may not transmit ADS-B, or the callsign is wrong.",neterr:"The request failed (network or the ADS-B service).",
  lost:"Signal lost",alt:"altitude",gs:"speed",trk:"track",age:"data age",ground:"on the ground",
@@ -835,7 +836,7 @@ function applyLang(){
  $("ttl").textContent=t("ttl");$("q").placeholder=t("ph");$("go").textContent=t("go");$("mock").textContent=t("mock");$("stop").textContent=t("stop");
  $("l_lang").textContent=t("lang");$("l_w").textContent=t("w");$("l_h").textContent=t("h");$("l_t").textContent=t("t");
  $("fol").textContent=t("fol");$("sat").textContent=t("sat");$("foot").textContent=t("src");$("lang").value=LG;
- $("l_px").textContent=t("px");$("ttsd").textContent=t("ttsd");$("det").setAttribute("data-ph",t("pickpoi"));$("ttsb").title=t("tts");$("gps").textContent=t("gps");$("planb").textContent=t("planb");$("pa").placeholder=t("pa");$("pb").placeholder=t("pb");$("pgo").textContent=t("pgo");$("pagps").title=t("here");$("pvu").textContent=t("kmh");
+ $("l_px").textContent=t("px");$("ttsd").textContent=t("ttsd");$("l_vc").textContent=t("vc");$("vc").options[0].textContent=t("vnoemi");$("vc").options[1].textContent=t("vtamas");$("vc").options[2].textContent=t("vdev");$("vc").value=VCe();$("det").setAttribute("data-ph",t("pickpoi"));$("ttsb").title=t("tts");$("gps").textContent=t("gps");$("planb").textContent=t("planb");$("pa").placeholder=t("pa");$("pb").placeholder=t("pb");$("pgo").textContent=t("pgo");$("pagps").title=t("here");$("pvu").textContent=t("kmh");
  ["car","bike","foot","line"].forEach(function(k,i){$("pp").options[i].textContent=t("p"+k)});fillOpts();$("tier").value=S.tier;renderAll()}
 function fillOpts(){var g=isG(),pl=isP(),W=pl?[1,2,3,5,10,15,25]:g?[1,2,3,5,10]:[5,10,15,25],Hh=g?[10,25,50,100]:[100,200,350];
  $("h").parentNode.style.display=pl?"none":"";$("fol").style.display=pl?"none":"";
@@ -985,6 +986,7 @@ function statLine(){if(!ac||mode==="plan"){hudHide();return}hudUpdate();var a=Ma
  if(mode==="live")parts.push([a>30?"wr":"okc",t("age")+": "+Math.round(ac.age+a)+" s"]);else if(mode==="mock")parts.push(["wr",t("sample")]);
 if(mode==="live"&&failN>=2)parts.push(["wr",t("stale")]);
 if(TTS&&noVoice)parts.push(["wr",t("novoice")]);
+if(TTS&&onlineFail)parts.push(["wr",t("onfail")]);
  setStat(parts)}
 
 /* ---------- saját helyzet (autó) ---------- */
@@ -1084,7 +1086,7 @@ function hudUpdate(){if(!ac||mode==="plan")return hudHide();hudOn=true;hudEl.sty
 function loadingNow(){return inflight>0||queue.length>0}
 /* ---------- felolvasás ---------- */
 var manTok=0,manBtn=null;
-function stopManual(){manTok++;if(manBtn){manBtn.textContent="🔊 "+t("tts");manBtn=null}try{if(ttsOk())speechSynthesis.cancel()}catch(e){}speakQ=0}
+function stopManual(){manTok++;if(manBtn){manBtn.textContent="🔊 "+t("tts");manBtn=null}cancelSpeech();speakQ=0}
 function chunks(txt){var parts=(txt||"").replace(/\s+/g," ").trim().match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)||[],out=[],cur="";
  parts.forEach(function(x){if((cur+x).length>200&&cur){out.push(cur.trim());cur=x}else cur+=x});if(cur.trim())out.push(cur.trim());return out}
 function addSay(det,title,text){if(!ttsOk()||!text)return;var b=document.createElement("button");b.className="say";b.textContent="🔊 "+t("tts");
@@ -1093,9 +1095,25 @@ function addSay(det,title,text){if(!ttsOk()||!text)return;var b=document.createE
  var h=det.querySelector("h3");if(h&&h.nextSibling)det.insertBefore(b,h.nextSibling);else det.appendChild(b)}
 var TTS=false,TTSD=true,said={},speakQ=0,wake=null,noVoice=false;
 try{TTS=localStorage.getItem("ag_tts")==="1";TTSD=localStorage.getItem("ag_ttsd")!=="0"}catch(e){}
-function ttsOk(){return typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined"}
-function voiceFor(){var v=speechSynthesis.getVoices()||[],l=LG==="hu"?"hu":"en";return v.filter(function(x){return (x.lang||"").toLowerCase().replace("_","-").indexOf(l)===0})[0]||null}
-function say(txt,done){var u=new SpeechSynthesisUtterance(txt);u.lang=LG==="hu"?"hu-HU":"en-US";var v=voiceFor();if(v)u.voice=v;
+function devOk(){return typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined"}
+function ttsOk(){return devOk()||typeof Audio!=="undefined"}
+var VCs="",onlineFail=false,aud=null,audTok=0,blobs={};
+try{VCs=localStorage.getItem("ag_vc")||""}catch(e){}
+function VCe(){return VCs||(PX?"noemi":"device")}
+function online(){return VCe()!=="device"&&!!PX&&typeof Audio!=="undefined"}
+function voiceName(){var hu=LG==="hu";return VCe()==="tamas"?(hu?"hu-HU-TamasNeural":"en-GB-RyanNeural"):(hu?"hu-HU-NoemiNeural":"en-GB-SoniaNeural")}
+function getBlob(txt){var k=voiceName()+"|"+txt;if(!blobs[k]){var ks=Object.keys(blobs);if(ks.length>40)delete blobs[ks[0]];
+  blobs[k]=fetch(PX.replace(/\/+$/,"")+"/tts?v="+voiceName()+"&t="+encodeURIComponent(txt)).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.blob()}).catch(function(e){delete blobs[k];throw e})}
+ return blobs[k]}
+function cancelSpeech(){audTok++;try{if(aud){aud.pause();aud.onended=aud.onerror=null}}catch(e){}try{if(devOk())speechSynthesis.cancel()}catch(e){}}
+function unlockAudio(){if(typeof Audio==="undefined")return;if(!aud)aud=new Audio();try{aud.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";var p=aud.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function voiceFor(){if(!devOk())return null;var v=speechSynthesis.getVoices()||[],l=LG==="hu"?"hu":"en";return v.filter(function(x){return (x.lang||"").toLowerCase().replace("_","-").indexOf(l)===0})[0]||null}
+function say(txt,done){if(online())return sayOnline(txt,done);sayDev(txt,done)}
+function sayOnline(txt,done){var tok=++audTok;if(!aud)aud=new Audio();
+ getBlob(txt).then(function(b){if(tok!==audTok)return;var url=URL.createObjectURL(b);aud.onended=function(){URL.revokeObjectURL(url);if(tok===audTok&&done)done()};
+  aud.onerror=function(){URL.revokeObjectURL(url);if(tok===audTok){onlineFail=true;sayDev(txt,done)}};aud.src=url;var p=aud.play();if(p&&p.catch)p.catch(function(){if(tok===audTok){onlineFail=true;sayDev(txt,done)}});onlineFail=false})
+ .catch(function(){if(tok===audTok){onlineFail=true;sayDev(txt,done)}})}
+function sayDev(txt,done){if(!devOk()){if(done)done();return}var u=new SpeechSynthesisUtterance(txt);u.lang=LG==="hu"?"hu-HU":"en-US";var v=voiceFor();if(v)u.voice=v;
  u.onend=u.onerror=function(){if(done)done()};speechSynthesis.speak(u)}
 function sentences(x){x=(x||"").replace(/\s*\([^)]*\)/g,"").replace(/\s+/g," ").trim();var m=x.match(/^(.{40,280}?[.!?])(\s|$)/);return m?m[1]:x.slice(0,240)}
 async function getSum(p){if(p._sum!==undefined&&p._sumL===LG)return p._sum;
@@ -1117,13 +1135,13 @@ function ttsCheck(){if(!TTS||!ttsOk()||!ac||ac.nohdg||mode==="plan"||speakQ>=2)r
   var ok=isG()?(it.eta<=1.3||it.along<=0.5):it.eta<=3.5;if(!ok)continue;said[it.p.id]=1;ttsAnnounce(it);if(speakQ>=2)break}}
 function ttsSet(on){TTS=on;try{localStorage.setItem("ag_tts",on?"1":"0")}catch(e){}$("ttsb").className=on?"on":"";noVoice=false;
  if(on){if(!ttsOk()){TTS=false;$("ttsb").className="";setStat([["err",t("novoice")]]);return}
-  speechSynthesis.cancel();say(t("ttson"));var vs=speechSynthesis.getVoices()||[];noVoice=vs.length>0&&!voiceFor();
+  cancelSpeech();unlockAudio();say(t("ttson"));var vs=devOk()?(speechSynthesis.getVoices()||[]):[];noVoice=!online()&&vs.length>0&&!voiceFor();
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){wake=w}).catch(function(){})}catch(e){}}
- else{try{speechSynthesis.cancel()}catch(e){}if(wake){try{wake.release()}catch(e){}wake=null}}}
+ else{cancelSpeech();if(wake){try{wake.release()}catch(e){}wake=null}}}
 document.addEventListener("visibilitychange",function(){if(TTS&&!document.hidden&&navigator.wakeLock&&!wake){navigator.wakeLock.request("screen").then(function(w){wake=w}).catch(function(){})}});
 /* ---------- vezérlés ---------- */
 function ui(on){$("stop").style.display=on?"":"none"}
-function stopAll(){hudHide();said={};speakQ=0;try{if(ttsOk())speechSynthesis.cancel()}catch(e){}planTok++;if(gPlan)gPlan.clearLayers();if(timer)clearInterval(timer);timer=null;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch)}gpsWatch=null;mode=null;polling=false;queue=[];fillOpts()}
+function stopAll(){hudHide();said={};speakQ=0;cancelSpeech();planTok++;if(gPlan)gPlan.clearLayers();if(timer)clearInterval(timer);timer=null;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch)}gpsWatch=null;mode=null;polling=false;queue=[];fillOpts()}
 function startLive(){var q=normQ($("q").value);if(!q)return;stopAll();failN=0;base=null;query=q;mode="live";ac=null;hist=[];pois={};cells={};if(gAc){map.removeLayer(gAc);gAc=null}
  setStat([["m","…"]]);ui(true);tickLive();timer=setInterval(tickLive,15000);
  try{history.replaceState(null,"","?q="+encodeURIComponent(q))}catch(e){}}
@@ -1132,13 +1150,14 @@ $("go").onclick=startLive;$("q").addEventListener("keydown",function(e){if(e.key
 $("planb").onclick=function(){$("plan").classList.toggle("open")};$("pgo").onclick=startPlan;["pa","pb"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key==="Enter")startPlan()})});
 $("pp").onchange=function(){$("pvl").style.display=this.value==="line"?"flex":"none"};$("pvl").style.display="none";
 $("pagps").onclick=function(){if(!navigator.geolocation){setStat([["err",t("plangps")]]);return}navigator.geolocation.getCurrentPosition(function(p){$("pa").value=p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5)},function(){setStat([["err",t("plangps")]])},{enableHighAccuracy:true,timeout:15000})};
+$("vc").value=VCe();$("vc").onchange=function(){VCs=this.value;try{localStorage.setItem("ag_vc",VCs)}catch(e){}onlineFail=false;cancelSpeech();if(TTS)say(t("ttson"))};
 $("ttsb").onclick=function(){ttsSet(!TTS)};$("ttsd").className=TTSD?"on":"";$("ttsd").onclick=function(){TTSD=!TTSD;this.className=TTSD?"on":"";try{localStorage.setItem("ag_ttsd",TTSD?"1":"0")}catch(e){}};
 if(!ttsOk()){$("ttsb").style.display="none";$("ttsd").style.display="none"}else if(TTS){$("ttsb").className="on"}
 $("mock").onclick=startMock;$("gps").onclick=startGps;
 $("stop").onclick=function(){stopAll();ui(false);ac=null;route=null;if(gAc){map.removeLayer(gAc);gAc=null}gPath.setLatLngs([]);gCor.setLatLngs([]);gTrail.setLatLngs([]);setStat([]);renderList();$("det").style.display="none";$("det").innerHTML="";stopManual()};
 $("lang").onchange=function(){LG=this.value;saveSet();pois={};queue=[];applyLang();if(mode==="live"||mode==="gps"||mode==="plan")ensureCells()};
 ["w","h","tier"].forEach(function(id){$(id).onchange=function(){if(id==="w"&&isP())P.w=+this.value;else if(id!=="tier"&&isG())G[id]=+this.value;else S[id]=+this.value;saveSet();if(ac){draw();ensureCells();renderList()}}});
-$("px").value=PX;$("px").onchange=function(){PX=this.value.trim();try{localStorage.setItem("ag_px",PX)}catch(e){}};
+$("px").value=PX;$("px").onchange=function(){PX=this.value.trim();try{localStorage.setItem("ag_px",PX)}catch(e){}$("vc").value=VCe()};
 $("optb").onclick=function(){$("opts").classList.toggle("open")};
 $("fol").onclick=function(){follow=!follow;this.className=follow?"on":"";if(follow&&ac)map.panTo([ac.lat,ac.lon])};
 $("sat").onclick=function(){satOn=!satOn;if(satOn){map.removeLayer(osm);esri.addTo(map)}else{map.removeLayer(esri);osm.addTo(map)}this.className=satOn?"on":""};
@@ -1146,7 +1165,7 @@ map.on("dragstart",function(){if(follow){follow=false;$("fol").className=""}});
 function renderAll(){if(ac){if(mode==="plan")planStat();else statLine();renderList()}else{$("empty").textContent=t("empty");$("empty").style.display="block"}}
 setInterval(function(){if(ac&&mode!=="plan")statLine()},1000);
 applyLang();
-(function(){var pr=/[?&]proxy=([^&]+)/.exec(location.search);if(pr){PX=decodeURIComponent(pr[1]);$("px").value=PX;try{localStorage.setItem("ag_px",PX)}catch(e){}}
+(function(){var pr=/[?&]proxy=([^&]+)/.exec(location.search);if(pr){PX=decodeURIComponent(pr[1]);$("px").value=PX;try{localStorage.setItem("ag_px",PX)}catch(e){}$("vc").value=VCe()}
  var m=/[?&]q=([^&]+)/.exec(location.search),a=/[?&]a=([^&]+)/.exec(location.search),b=/[?&]b=([^&]+)/.exec(location.search),p=/[?&]p=(car|bike|foot|line)/.exec(location.search);
  if(a&&b){$("pa").value=decodeURIComponent(a[1]);$("pb").value=decodeURIComponent(b[1]);if(p){$("pp").value=p[1];$("pp").onchange()}startPlan()}else if(m){$("q").value=decodeURIComponent(m[1]);startLive()}})();
 window.__ag={startMock:startMock,get ac(){return ac},collect:collect};
