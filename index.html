@@ -708,8 +708,8 @@ button.on{outline:2px solid var(--acc)}
 main{flex:1;min-height:0;display:flex;flex-direction:column}
 #map{flex:0 0 48%;min-height:200px;background:#0b1424}
 #lcol{flex:1;min-height:0;overflow:auto;background:var(--panel);border-top:1px solid var(--line)}
-@media(max-width:899px){html,body{height:auto}body{min-height:100%}main{flex:none}#map{flex:none;height:52vh;min-height:260px;order:1}#det{order:2}#lcol{flex:none;overflow:visible;order:3}#opts{display:none}#opts.open{display:flex}}
-@media(min-width:900px){#optb{display:none}main{flex-direction:row}#lcol{order:1;flex:0 0 340px;border-top:0;border-right:1px solid var(--line)}#map{order:2;flex:1}
+@media(max-width:899px){html,body{height:auto}body{min-height:100%}main{flex:none}#map{flex:none;height:52vh;min-height:260px;order:1}#det{order:2}#lcol{flex:none;overflow:visible;order:3}}
+@media(min-width:900px){main{flex-direction:row}#lcol{order:1;flex:0 0 340px;border-top:0;border-right:1px solid var(--line)}#map{order:2;flex:1}
 #det{order:3;display:block!important;flex:0 0 380px;overflow:auto;border-bottom:0;border-left:1px solid var(--line);background:var(--panel)}#det:empty:before{content:attr(data-ph);display:block;color:var(--mut);padding:6px 2px}#det img{float:none;display:block;max-width:100%;margin:0 0 10px}}
 #det button.say{margin:2px 0 8px;padding:5px 12px;font-size:13px}
 #list{list-style:none;margin:0;padding:0}
@@ -737,7 +737,7 @@ footer a{color:var(--mut)}
 /* ---- AiROGUIDE-szerű megjelenés ---- */
 :root{--bg:#06182c;--panel:#081a2e;--panel2:#0c2640;--line:#1d3d5e;--acc:#3ea0ff;--mut:#8fa7bf}
 html,body{background:radial-gradient(1200px 500px at 50% -120px,#0b3a6b 0%,#04203d 45%,#031429 100%) fixed,#031429}
-header{background:rgba(3,20,41,.85);border-bottom:1px solid #0b2849;box-shadow:0 1px 18px rgba(30,140,255,.12);padding:10px 14px;gap:8px 8px}
+header{position:relative;z-index:1500;background:rgba(3,20,41,.85);border-bottom:1px solid #0b2849;box-shadow:0 1px 18px rgba(30,140,255,.12);padding:10px 14px;gap:8px 8px}
 h1#brand{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;margin:0 8px 0 0;letter-spacing:.3px;color:#fff}
 h1#brand svg{width:32px;height:32px;flex:none}h1#brand b{color:#2aa0f2}
 input,select,button{background:#0e2036;border:1px solid #1d3d5e;border-radius:999px;padding:7px 16px;color:#d9e6f5}
@@ -776,6 +776,20 @@ button.on{outline:0;border-color:var(--acc);background:#10375c;color:#fff}
 #prof #ptip{position:absolute;top:-24px;transform:translateX(-50%);background:#0e2036;border:1px solid #3ea0ff;border-radius:8px;padding:2px 8px;font-size:12px;color:#fff;pointer-events:none;display:none;white-space:nowrap}
 @media(min-width:900px){#lcol{flex:0 0 340px;background:rgba(5,22,40,.55);border:1px solid #1d3d5e;border-radius:12px;margin:8px 0 8px 8px}#map{margin:8px}#det{margin:8px 8px 8px 0}}
 @media(max-width:899px){#map{margin:6px}}
+
+#opts{display:none;position:fixed;right:12px;top:64px;z-index:2000;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;flex-direction:column;align-items:stretch;gap:12px;padding:14px;background:#071a2e;border:1px solid #2f6aa6;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.6);font-size:14px;color:#cfe0f2}
+#opts.open{display:flex}
+#opts .og{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+#opts .og h4{flex:0 0 100%;margin:0;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#6fb3ee;border-bottom:1px solid #17324f;padding-bottom:4px}
+#opts label{justify-content:space-between;flex:1 1 140px}
+#opts label[title]:after{content:"?";display:inline-flex;width:15px;height:15px;border:1px solid #6d86a3;color:#8fa7bf;border-radius:50%;font:600 10px/1 sans-serif;align-items:center;justify-content:center;margin-left:4px;cursor:help}
+#opts input[type=password],#opts input[type=text]{flex:1 1 150px!important;width:auto!important}
+#optb{display:inline-block!important}
+#chips{display:flex;gap:0;border:1px solid #1d3d5e;border-radius:999px;overflow:hidden;background:#0b2036}
+#chips button{border:0;border-radius:0;padding:5px 12px;font-size:13px;background:transparent;color:#a9c0d8}
+#chips button+button{border-left:1px solid #1d3d5e}
+#chips button.act{background:#1a6bc0;color:#fff;box-shadow:none}
+#lhead{gap:8px}#lhead #lht{font-weight:600}
 </style>
 </head>
 <body>
@@ -791,17 +805,11 @@ button.on{outline:0;border-color:var(--acc);background:#10375c;color:#fff}
 <button id="optb" aria-label="Beállítások">⚙</button>
 </header>
 <div id="opts">
-<label><span id="l_lang"></span><select id="lang"><option value="hu">Magyar</option><option value="en">English</option></select></label>
-<label><span id="l_w"></span><select id="w"><option>5</option><option>10</option><option selected>15</option><option>25</option></select> <span id="uw">km</span></label>
-<label><span id="l_h"></span><select id="h"><option>100</option><option selected>200</option><option>350</option></select> <span id="uh">NM</span></label>
+<div class="og"><h4 id="g1"></h4><label><span id="l_lang"></span><select id="lang"><option value="hu">Magyar</option><option value="en">English</option></select></label><label><span id="l_w"></span><select id="w"><option>5</option><option>10</option><option selected>15</option><option>25</option></select> <span id="uw">km</span></label><label><span id="l_h"></span><select id="h"><option>100</option><option selected>200</option><option>350</option></select> <span id="uh">NM</span></label></div>
+<div class="og"><h4 id="g2"></h4><label><span id="l_vc"></span><select id="vc"><option value="noemi"></option><option value="tamas"></option><option value="device"></option></select></label><button id="ttsd"></button></div>
+<div class="og"><h4 id="g3"></h4><button id="fol" class="on"></button><button id="sat"></button><button id="profb" class="on"></button></div>
+<div class="og"><h4 id="g4"></h4><label><span id="l_fk"></span><input id="fk" type="password" placeholder="X-Api-Key" autocomplete="off" style="text-transform:none;width:150px;flex:none;padding:4px 6px;font-size:13px"></label><label><span id="l_px"></span><input id="px" type="text" placeholder="https://…workers.dev" autocomplete="off" style="text-transform:none;width:200px;flex:none;padding:4px 6px;font-size:13px"></label></div>
 <label style="display:none"><span id="l_t"></span><select id="tier"><option value="3">★★★</option><option value="2" selected>★★+</option><option value="1">★+</option><option value="0">∗</option></select></label>
-<label><span id="l_fk"></span><input id="fk" type="password" placeholder="X-Api-Key" autocomplete="off" style="text-transform:none;width:150px;flex:none;padding:4px 6px;font-size:13px"></label>
-<label><span id="l_px"></span><input id="px" type="text" placeholder="https://…workers.dev" autocomplete="off" style="text-transform:none;width:200px;flex:none;padding:4px 6px;font-size:13px"></label>
-<label><span id="l_vc"></span><select id="vc"><option value="noemi"></option><option value="tamas"></option><option value="device"></option></select></label>
-<button id="ttsd"></button>
-<button id="fol" class="on"></button>
-<button id="sat"></button>
-<button id="profb" class="on"></button>
 </div>
 <div id="plan">
 <input id="pa" type="text" autocomplete="off"><button id="pagps" type="button">📍</button>
@@ -813,7 +821,7 @@ button.on{outline:0;border-color:var(--acc);background:#10375c;color:#fff}
 <div id="stat"></div>
 <main>
 <div id="map"></div>
-<div id="lcol"><div id="lhead"><span id="lht"></span><div id="chips"><button data-t="3">★★★</button><button data-t="2">★★+</button><button data-t="1">★+</button><button data-t="0" id="chall"></button></div><span class="cnt" id="lcnt"></span></div><ul id="list"></ul><div id="empty"></div></div>
+<div id="lcol"><div id="lhead"><span id="lht"></span><div id="chips"><button data-t="3" id="c3"></button><button data-t="2" id="c2"></button><button data-t="0" id="chall"></button></div><span class="cnt" id="lcnt"></span></div><ul id="list"></ul><div id="empty"></div></div>
 <div id="det" data-ph=""></div>
 </main>
 <footer id="foot"></footer>
@@ -827,7 +835,7 @@ button.on{outline:0;border-color:var(--acc);background:#10375c;color:#fff}
 "use strict";
 /* ---------- szövegek ---------- */
 var TX={
-hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés",mock:"Mintarepülés",gps:"Saját helyzet (autó)",lht:"Előtted",all:"Mind",prof:"Terepprofil",pel:"Terep",pal:"Gép",pcnt:"hely",fk:"FlyItalyADSB kulcs",fkh:"Ingyenes API-kulcs a flyitalyadsb.com oldalon (e-mail-címmel, azonnal). Ezzel a gépkövetés közvetlenül a böngészőből megy.",vc:"Hang",vnoemi:"Online – Noémi",vtamas:"Online – Tamás",vdev:"Eszköz hangja",onfail:"Az online hang nem érhető el, az eszköz hangját használom.",pickpoi:"Válassz ki egy látnivalót a listából vagy a térképen.",hAlt:"MAGASSÁG",hSpd:"SEBESSÉG",hTrk:"IRÁNY",hNext:"KÖVETKEZŐ",hLive:"ÉLŐ",hData:"ADAT",hDemo:"MINTA",hGps:"GPS",hNone:"nincs találat előtted",stale:"Az adatforrás most nem válaszol, újrapróbálom.",tts:"Felolvasás",ttsd:"Leírással",ttson:"Felolvasás bekapcsolva.",novoice:"Nincs magyar hang ezen az eszközön. Telepíts egyet a rendszer hangbeállításaiban.",px:"Közvetítő (proxy)",planb:"Útvonal A→B",pa:"Honnan (város, cím vagy koordináta)",pb:"Hová (város, cím vagy koordináta)",pcar:"Autó",pbike:"Kerékpár",pfoot:"Gyalog",pline:"Légvonal",pgo:"Tervezés",planning:"Útvonal tervezése…",geonf:"Nem találom ezt a helyet: ",routeerr:"Az útvonaltervező nem érhető el, vagy nincs útvonal. Próbáld légvonallal.",hr:"ó",here:"Saját helyzet beillesztése",plangps:"A helyzeted nem érhető el.",wait:"Várom az irányt: indulj el, vagy mozogj legalább néhány métert.",gpsdeny:"A helymeghatározás nem engedélyezett vagy nem elérhető. Engedélyezd a böngészőben (HTTPS-címen működik).",kmh:"km/h",you:"saját helyzet",stop:"Leállítás",lang:"Nyelv",w:"Sáv ±",h:"Előre",t:"Fontosság",fol:"Középen tart",sat:"Műhold",
+hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés",mock:"Mintarepülés",gps:"Saját helyzet (autó)",lht:"Előtted",all:"Mind",c3:"Kiemelt",c2:"Ajánlott",chh:"Mely látnivalók jelenjenek meg: csak a leghíresebbek (★★★), a jelentősek is (★★), vagy minden, amit a Wikipédia ismer.",g1:"Keresés",g2:"Hang",g3:"Térkép",g4:"Adatforrás",wh:"A pálya két oldalán ennyi km-es sávban keresi a látnivalókat.",hh:"Ilyen messze előre keresi a látnivalókat a gép haladási iránya mentén.",pxh:"Nem kötelező. A saját Cloudflare Workered címe: ezen keresztül megy az online hang és egy tartalék gépadat-forrás.",prof:"Terepprofil",pel:"Terep",pal:"Gép",pcnt:"hely",fk:"FlyItalyADSB kulcs",fkh:"Ingyenes API-kulcs a flyitalyadsb.com oldalon (e-mail-címmel, azonnal). Ezzel a gépkövetés közvetlenül a böngészőből megy.",vc:"Hang",vnoemi:"Online – Noémi",vtamas:"Online – Tamás",vdev:"Eszköz hangja",onfail:"Az online hang nem érhető el, az eszköz hangját használom.",pickpoi:"Válassz ki egy látnivalót a listából vagy a térképen.",hAlt:"MAGASSÁG",hSpd:"SEBESSÉG",hTrk:"IRÁNY",hNext:"KÖVETKEZŐ",hLive:"ÉLŐ",hData:"ADAT",hDemo:"MINTA",hGps:"GPS",hNone:"nincs találat előtted",stale:"Az adatforrás most nem válaszol, újrapróbálom.",tts:"Felolvasás",ttsd:"Leírással",ttson:"Felolvasás bekapcsolva.",novoice:"Nincs magyar hang ezen az eszközön. Telepíts egyet a rendszer hangbeállításaiban.",px:"Közvetítő (proxy)",planb:"Útvonal A→B",pa:"Honnan (város, cím vagy koordináta)",pb:"Hová (város, cím vagy koordináta)",pcar:"Autó",pbike:"Kerékpár",pfoot:"Gyalog",pline:"Légvonal",pgo:"Tervezés",planning:"Útvonal tervezése…",geonf:"Nem találom ezt a helyet: ",routeerr:"Az útvonaltervező nem érhető el, vagy nincs útvonal. Próbáld légvonallal.",hr:"ó",here:"Saját helyzet beillesztése",plangps:"A helyzeted nem érhető el.",wait:"Várom az irányt: indulj el, vagy mozogj legalább néhány métert.",gpsdeny:"A helymeghatározás nem engedélyezett vagy nem elérhető. Engedélyezd a böngészőben (HTTPS-címen működik).",kmh:"km/h",you:"saját helyzet",stop:"Leállítás",lang:"Nyelv",w:"Sáv ±",h:"Előre",t:"Fontosság",fol:"Középen tart",sat:"Műhold",
  empty:"Írj be egy hívójelet vagy rendszámot, vagy próbáld ki a mintarepülést.",loading:"Látnivalók keresése…",none:"Nincs találat a sávban. Próbáld nagyobb sávval vagy alacsonyabb fontossággal.",
  notfound:"Nem található ilyen gép. Lehet, hogy nem ad ADS-B jelet, vagy rossz a hívójel.",neterr:"A lekérés nem sikerült (hálózat vagy az ADS-B szolgáltatás).",
  lost:"Elveszett a jel",alt:"magasság",gs:"sebesség",trk:"irány",age:"adat kora",ground:"a földön",
@@ -835,7 +843,7 @@ hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés
  sample:"Mintaadat (nem valódi gép, a látnivalók példák)",wiki:"Wikipédia",more:"Tovább a Wikipédián",close:"×",
  src:"Adatok: ADS-B – FlyItalyADSB (CC BY-SA 4.0), adsb.lol, adsb.fi, adsb.one, helyek – Wikipédia (CC BY-SA), térkép – © OpenStreetMap, Esri, útvonal – OSRM, helykeresés – Nominatim. A pálya becslés: az aktuális irányból vetítve, kanyarokat nem ismer. Nem navigációs eszköz.",
  poi:"látnivaló",tick:"frissítés"},
-en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",mock:"Sample flight",gps:"My position (car)",lht:"Ahead",all:"All",prof:"Terrain profile",pel:"Terrain",pal:"Aircraft",pcnt:"places",fk:"FlyItalyADSB key",fkh:"Free API key from flyitalyadsb.com (email only, instant). With it aircraft tracking works straight from the browser.",vc:"Voice",vnoemi:"Online – Sonia",vtamas:"Online – Ryan",vdev:"Device voice",onfail:"The online voice is unavailable, using the device voice.",pickpoi:"Pick a sight from the list or on the map.",hAlt:"ALTITUDE",hSpd:"GROUND SPEED",hTrk:"TRACK",hNext:"NEXT",hLive:"LIVE",hData:"DATA",hDemo:"DEMO",hGps:"GPS",hNone:"nothing ahead",stale:"The data source is not responding, retrying.",tts:"Read aloud",ttsd:"With description",ttson:"Read-aloud is on.",novoice:"No English voice on this device. Install one in the system voice settings.",px:"Relay (proxy)",planb:"Route A→B",pa:"From (city, address or coordinates)",pb:"To (city, address or coordinates)",pcar:"Car",pbike:"Bike",pfoot:"On foot",pline:"Straight line",pgo:"Plan",planning:"Planning route…",geonf:"Cannot find this place: ",routeerr:"The route planner is unavailable or there is no route. Try the straight line.",hr:"h",here:"Insert my position",plangps:"Your position is not available.",wait:"Waiting for a heading: start moving, or move a few metres.",gpsdeny:"Location is not allowed or not available. Allow it in the browser (works on an HTTPS address).",kmh:"km/h",you:"my position",stop:"Stop",lang:"Language",w:"Width ±",h:"Ahead",t:"Importance",fol:"Keep centred",sat:"Satellite",
+en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",mock:"Sample flight",gps:"My position (car)",lht:"Ahead",all:"All",c3:"Top",c2:"Recommended",chh:"Which sights to show: only the most famous (★★★), the notable ones too (★★), or everything Wikipedia knows.",g1:"Search",g2:"Voice",g3:"Map",g4:"Data source",wh:"Sights are searched in a corridor of this width on both sides of the path.",hh:"How far ahead along the heading sights are searched.",pxh:"Optional. Address of your own Cloudflare Worker: carries the online voice and a backup aircraft-data source.",prof:"Terrain profile",pel:"Terrain",pal:"Aircraft",pcnt:"places",fk:"FlyItalyADSB key",fkh:"Free API key from flyitalyadsb.com (email only, instant). With it aircraft tracking works straight from the browser.",vc:"Voice",vnoemi:"Online – Sonia",vtamas:"Online – Ryan",vdev:"Device voice",onfail:"The online voice is unavailable, using the device voice.",pickpoi:"Pick a sight from the list or on the map.",hAlt:"ALTITUDE",hSpd:"GROUND SPEED",hTrk:"TRACK",hNext:"NEXT",hLive:"LIVE",hData:"DATA",hDemo:"DEMO",hGps:"GPS",hNone:"nothing ahead",stale:"The data source is not responding, retrying.",tts:"Read aloud",ttsd:"With description",ttson:"Read-aloud is on.",novoice:"No English voice on this device. Install one in the system voice settings.",px:"Relay (proxy)",planb:"Route A→B",pa:"From (city, address or coordinates)",pb:"To (city, address or coordinates)",pcar:"Car",pbike:"Bike",pfoot:"On foot",pline:"Straight line",pgo:"Plan",planning:"Planning route…",geonf:"Cannot find this place: ",routeerr:"The route planner is unavailable or there is no route. Try the straight line.",hr:"h",here:"Insert my position",plangps:"Your position is not available.",wait:"Waiting for a heading: start moving, or move a few metres.",gpsdeny:"Location is not allowed or not available. Allow it in the browser (works on an HTTPS address).",kmh:"km/h",you:"my position",stop:"Stop",lang:"Language",w:"Width ±",h:"Ahead",t:"Importance",fol:"Keep centred",sat:"Satellite",
  empty:"Enter a callsign or registration, or try the sample flight.",loading:"Looking for sights…",none:"Nothing found in the corridor. Try a wider corridor or lower importance.",
  notfound:"No such aircraft found. It may not transmit ADS-B, or the callsign is wrong.",neterr:"The request failed (network or the ADS-B service).",
  lost:"Signal lost",alt:"altitude",gs:"speed",trk:"track",age:"data age",ground:"on the ground",
@@ -878,11 +886,11 @@ function saveSet(){try{localStorage.setItem("ag_set",JSON.stringify(S));localSto
 /* ---------- felület ---------- */
 function applyLang(){
  document.documentElement.lang=LG;document.title="AiROUND – "+(LG==="hu"?"látnivalók gép, autó vagy tervezett útvonal mentén":"sights along an aircraft, a car or a planned route");
- $("ttl").innerHTML="<b>Ai</b>ROUND";$("lht").textContent=t("lht");$("chall").textContent=t("all");$("profb").textContent=t("prof");syncChips();$("q").placeholder=t("ph");$("go").textContent=t("go");$("mock").textContent=t("mock");$("stop").textContent=t("stop");
+ $("ttl").innerHTML="<b>Ai</b>ROUND";$("lht").textContent=t("lht");$("chall").textContent=t("all");$("c3").textContent="★★★ "+t("c3");$("c2").textContent="★★ "+t("c2");$("chips").title=t("chh");$("g1").textContent=t("g1");$("g2").textContent=t("g2");$("g3").textContent=t("g3");$("g4").textContent=t("g4");$("l_w").parentNode.title=t("wh");$("l_h").parentNode.title=t("hh");$("l_px").parentNode.title=t("pxh");$("profb").textContent=t("prof");syncChips();$("q").placeholder=t("ph");$("go").textContent=t("go");$("mock").textContent=t("mock");$("stop").textContent=t("stop");
  $("l_lang").textContent=t("lang");$("l_w").textContent=t("w");$("l_h").textContent=t("h");$("l_t").textContent=t("t");
  $("fol").textContent=t("fol");$("sat").textContent=t("sat");$("foot").textContent=t("src");$("lang").value=LG;
  $("l_px").textContent=t("px");$("l_fk").textContent=t("fk");$("l_fk").parentNode.title=t("fkh");$("ttsd").textContent=t("ttsd");$("l_vc").textContent=t("vc");$("vc").options[0].textContent=t("vnoemi");$("vc").options[1].textContent=t("vtamas");$("vc").options[2].textContent=t("vdev");$("vc").value=VCe();$("det").setAttribute("data-ph",t("pickpoi"));$("ttsb").title=t("tts");$("gps").textContent=t("gps");$("planb").textContent=t("planb");$("pa").placeholder=t("pa");$("pb").placeholder=t("pb");$("pgo").textContent=t("pgo");$("pagps").title=t("here");$("pvu").textContent=t("kmh");
- ["car","bike","foot","line"].forEach(function(k,i){$("pp").options[i].textContent=t("p"+k)});fillOpts();$("tier").value=S.tier;renderAll()}
+ ["car","bike","foot","line"].forEach(function(k,i){$("pp").options[i].textContent=t("p"+k)});fillOpts();if(S.tier===1)S.tier=2;$("tier").value=S.tier;renderAll()}
 function fillOpts(){var g=isG(),pl=isP(),W=pl?[1,2,3,5,10,15,25]:g?[1,2,3,5,10]:[5,10,15,25],Hh=g?[10,25,50,100]:[100,200,350];
  $("h").parentNode.style.display=pl?"none":"";$("fol").style.display=pl?"none":"";
  $("w").innerHTML=W.map(function(v){return "<option>"+v+"</option>"}).join("");$("h").innerHTML=Hh.map(function(v){return "<option>"+v+"</option>"}).join("");
@@ -1283,7 +1291,7 @@ $("lang").onchange=function(){LG=this.value;saveSet();pois={};queue=[];applyLang
 ["w","h","tier"].forEach(function(id){$(id).onchange=function(){if(id==="w"&&isP())P.w=+this.value;else if(id!=="tier"&&isG())G[id]=+this.value;else S[id]=+this.value;saveSet();syncChips();if(ac){draw();ensureCells();renderList()}}});
 $("fk").value=FK;$("fk").onchange=function(){FK=this.value.trim();try{localStorage.setItem("ag_fk",FK)}catch(e){}};
 $("px").value=PX;$("px").onchange=function(){PX=this.value.trim();try{localStorage.setItem("ag_px",PX)}catch(e){}$("vc").value=VCe()};
-$("optb").onclick=function(){$("opts").classList.toggle("open")};
+$("optb").onclick=function(e){e.stopPropagation();$("opts").classList.toggle("open");$("opts").style.top=(document.querySelector("header").getBoundingClientRect().bottom+6)+"px";this.className=$("opts").classList.contains("open")?"on":""};document.addEventListener("click",function(e){var o=$("opts");if(o.classList.contains("open")&&!o.contains(e.target)&&e.target!==$("optb")){o.classList.remove("open");$("optb").className=""}});
 $("fol").onclick=function(){follow=!follow;this.className=follow?"on":"";if(follow&&ac)map.panTo([ac.lat,ac.lon])};
 $("sat").onclick=function(){satOn=!satOn;if(satOn){map.removeLayer(osm);esri.addTo(map)}else{map.removeLayer(esri);osm.addTo(map)}this.className=satOn?"on":""};
 map.on("dragstart",function(){if(follow){follow=false;$("fol").className=""}});
