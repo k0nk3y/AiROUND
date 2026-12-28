@@ -1057,11 +1057,14 @@ function gcPts(a,b,n){var p1=rad(a[0]),l1=rad(a[1]),p2=rad(b[0]),l2=rad(b[1]),d=
  for(var i=0;i<=n;i++){var f=i/n,sd=Math.sin(d)||1e-9,A=Math.sin((1-f)*d)/sd,B=Math.sin(f*d)/sd,
   x=A*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),y=A*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),z=A*Math.sin(p1)+B*Math.sin(p2);
   out.push([deg(Math.atan2(z,Math.sqrt(x*x+y*y))),deg(Math.atan2(y,x))])}return out}
+function steerPts(lat,lon,hd,dl,dn,tot){var step=Math.max(10,tot/380),pts=[[lat,lon]],h=hd,cur=[lat,lon],turn=2*step/10;
+ for(var i=0;i<420;i++){var d=dist(cur[0],cur[1],dl,dn);if(d<=step*1.2)break;var bd=brg(cur[0],cur[1],dl,dn),df=((bd-h+540)%360)-180;h=(h+Math.max(-turn,Math.min(turn,df))+360)%360;cur=dest(cur[0],cur[1],h,step);pts.push(cur)}
+ pts.push([dl,dn]);return pts}
 function lrUpdate(){if(mode!=="live"||!DST||!ac||ac.nohdg||ac.ground){if(LR){LR=null;if(gPlan)gPlan.clearLayers()}return}
  var tot=dist(ac.lat,ac.lon,DST.lat,DST.lon),dv=Math.abs(((brg(ac.lat,ac.lon,DST.lat,DST.lon)-ac.trk+540)%360)-180);
- if(tot<20||dv>75){if(LR){LR=null;gPlan.clearLayers()}return}
+ if(tot<20||dv>45){if(LR){LR=null;gPlan.clearLayers()}return}
  if(LR&&LR.dstId===DST.id&&dist(LR.pts[0][0],LR.pts[0][1],ac.lat,ac.lon)<2)return;
- var first=!LR||LR.dstId!==DST.id,n=Math.max(2,Math.min(400,Math.ceil(tot/10))),pts=gcPts([ac.lat,ac.lon],[DST.lat,DST.lon],n),cum=[0];
+ var first=!LR||LR.dstId!==DST.id,n=Math.max(2,Math.min(400,Math.ceil(tot/10))),pts=steerPts(ac.lat,ac.lon,ac.trk,DST.lat,DST.lon,tot),cum=[0];
  for(var i=1;i<pts.length;i++)cum.push(cum[i-1]+dist(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1]));
  LR={id:++routeId,dstId:DST.id,pts:pts,cum:cum,total:cum[cum.length-1],A:{lat:ac.lat,lon:ac.lon,name:""},B:DST,mins:function(al){return al/Math.max(60,(ac.gs||400)*1.852)*60}};
  if(first){gPlan.clearLayers();gFlown=null;L.marker([DST.lat,DST.lon],{icon:aptIcon(DST.code,DST.name,true),zIndexOffset:500}).bindTooltip(DST.name+(DST.code?" ("+DST.code+")":""),{className:"lbl",direction:"top",offset:[0,-4]}).addTo(gPlan);
