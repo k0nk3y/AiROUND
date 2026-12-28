@@ -846,16 +846,20 @@ function fetchJson(url,ms){return new Promise(function(res,rej){var c=new AbortC
  fetch(url,{signal:c.signal}).then(function(r){clearTimeout(to);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(res).catch(function(e){clearTimeout(to);rej(e)})})}
 function pickAc(j){var a=(j&&j.ac)||[];a=a.filter(function(x){return typeof x.lat==="number"&&typeof x.lon==="number"});
  a.sort(function(p,q){return (p.seen_pos||0)-(q.seen_pos||0)});return a[0]||null}
+var IATA={SK:"SAS",FR:"RYR",W6:"WZZ",LH:"DLH",BA:"BAW",U2:"EZY",KL:"KLM",AF:"AFR",OS:"AUA",LO:"LOT",TK:"THY",LX:"SWR",AZ:"ITY",IB:"IBE",VY:"VLG",EW:"EWG",DY:"NOZ",EK:"UAE",QR:"QTR",AA:"AAL",UA:"UAL",DL:"DAL",AY:"FIN",SN:"BEL",TP:"TAP",A3:"AEE",LS:"EXS",TO:"TVF",HV:"TRA",PC:"PGT",VF:"VLG",EI:"EIN",WF:"WIF",DS:"EZS",EN:"DLA",QS:"TVS",OU:"CTN",JU:"ASL",RO:"ROT",FB:"LZB",BT:"BTI",KM:"AMC",SU:"AFL",TG:"THA",SQ:"SIA",QF:"QFA",EY:"ETD",MS:"MSR",AC:"ACA",LY:"ELY",TU:"TAR",AT:"RAM"};
+function cands(q){var m=/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/i.exec(q.trim()),out=[];if(m&&IATA[m[1].toUpperCase()]&&!/^[A-Z]{3}\d/i.test(q))out.push(IATA[m[1].toUpperCase()]+m[2].toUpperCase());out.push(q);return out}
 async function pollLive(){
- var k=kind(query),path="/"+(k==="hex"?"hex":k==="reg"?"reg":"callsign")+"/"+encodeURIComponent(query),errs=[];
- var BS=bases();for(var i=0;i<BS.length;i++){
-  try{var j=await fetchJson(BS[i]+path);var a=pickAc(j);
-   if(!a){if(!ac)return setStat([["err",t("notfound")]]);return}
-   var g=a.alt_baro;
-   lastOk=Date.now();setAc({lat:a.lat,lon:a.lon,trk:(a.track!=null?a.track:(ac?ac.trk:0)),gs:a.gs||0,alt:(g==="ground"?0:(typeof g==="number"?g:(a.alt_geom||0))),ground:g==="ground",
-    flight:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",hex:a.hex||"",age:a.seen_pos||0});return}
-  catch(e){errs.push(BS[i].split("/")[2].replace(/^(api|opendata)\./,"")+": "+(e&&e.message==="Failed to fetch"?"blocked/offline":(e&&e.message)||"?"))}}
- if(!ac)setStat([["err",t("neterr")],["m",esc(errs.join(" · "))]])}
+ var errs=[],BS=bases(),anyOk=false,qs=cands(query);
+ for(var qi=0;qi<qs.length;qi++){var q=qs[qi],k=kind(q),path="/"+(k==="hex"?"hex":k==="reg"?"reg":"callsign")+"/"+encodeURIComponent(q);
+  for(var i=0;i<BS.length;i++){
+   try{var j=await fetchJson(BS[i]+path);anyOk=true;var a=pickAc(j);
+    if(!a)break;
+    var g=a.alt_baro;
+    lastOk=Date.now();setAc({lat:a.lat,lon:a.lon,trk:(a.track!=null?a.track:(ac?ac.trk:0)),gs:a.gs||0,alt:(g==="ground"?0:(typeof g==="number"?g:(a.alt_geom||0))),ground:g==="ground",
+     flight:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",hex:a.hex||"",age:a.seen_pos||0});return}
+   catch(e){errs.push(BS[i].split("/")[2].replace(/^(api|opendata)\\./,"")+": "+(e&&e.message==="Failed to fetch"?"blocked/offline":(e&&e.message)||"?"))}}}
+ if(ac)return;
+ if(anyOk)setStat([["err",t("notfound")]]);else setStat([["err",t("neterr")],["m",esc(errs.join(" · "))]])}
 
 /* ---------- mintarepülés ---------- */
 var MWP=[[47.43,19.26],[48.11,16.57],[48.35,11.79]];
