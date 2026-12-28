@@ -836,7 +836,7 @@ function planeIcon(trk){return L.divIcon({className:"plane",iconSize:[34,34],ico
  html:'<svg width="34" height="34" viewBox="0 0 24 24" style="transform:rotate('+trk+'deg)"><path d="M12 1.5c.9 0 1.5 1 1.5 2.3V9l8 4.6v2l-8-2.2v4.3l2.2 1.7v1.6L12 19.8l-3.7 1.1v-1.6l2.2-1.7v-4.3l-8 2.2v-2L10.5 9V3.8C10.5 2.5 11.1 1.5 12 1.5z" fill="#fff" stroke="#0b1424" stroke-width="1"/></svg>'})}
 
 /* ---------- ADS-B ---------- */
-var BASES=["https://api.airplanes.live/v2","https://api.adsb.lol/v2"];
+var BASES=["https://api.airplanes.live/v2","https://api.adsb.lol/v2","https://opendata.adsb.fi/api/v2","https://api.adsb.one/v2"];
 function kind(q){q=q.trim();if(/^[0-9A-F]{6}$/i.test(q)&&/[0-9]/.test(q)&&!/^[A-Z]{3}\d{1,4}$/i.test(q))return "hex";if(q.indexOf("-")>0)return "reg";return "callsign"}
 function normQ(q){q=q.trim().toUpperCase();return kind(q)==="reg"?q:q.replace(/[^A-Z0-9]/g,"")}
 function fetchJson(url,ms){return new Promise(function(res,rej){var c=new AbortController(),to=setTimeout(function(){c.abort()},ms||9000);
@@ -844,15 +844,15 @@ function fetchJson(url,ms){return new Promise(function(res,rej){var c=new AbortC
 function pickAc(j){var a=(j&&j.ac)||[];a=a.filter(function(x){return typeof x.lat==="number"&&typeof x.lon==="number"});
  a.sort(function(p,q){return (p.seen_pos||0)-(q.seen_pos||0)});return a[0]||null}
 async function pollLive(){
- var k=kind(query),path="/"+(k==="hex"?"hex":k==="reg"?"reg":"callsign")+"/"+encodeURIComponent(query),err=null;
+ var k=kind(query),path="/"+(k==="hex"?"hex":k==="reg"?"reg":"callsign")+"/"+encodeURIComponent(query),errs=[];
  for(var i=0;i<BASES.length;i++){
   try{var j=await fetchJson(BASES[i]+path);var a=pickAc(j);
    if(!a){if(!ac)return setStat([["err",t("notfound")]]);return}
    var g=a.alt_baro;
    lastOk=Date.now();setAc({lat:a.lat,lon:a.lon,trk:(a.track!=null?a.track:(ac?ac.trk:0)),gs:a.gs||0,alt:(g==="ground"?0:(typeof g==="number"?g:(a.alt_geom||0))),ground:g==="ground",
     flight:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",hex:a.hex||"",age:a.seen_pos||0});return}
-  catch(e){err=e}}
- setStat([["err",t("neterr")]])}
+  catch(e){errs.push(BASES[i].split("/")[2].replace(/^(api|opendata)\./,"")+": "+(e&&e.message==="Failed to fetch"?"blocked/offline":(e&&e.message)||"?"))}}
+ if(!ac)setStat([["err",t("neterr")],["m",esc(errs.join(" · "))]])}
 
 /* ---------- mintarepülés ---------- */
 var MWP=[[47.43,19.26],[48.11,16.57],[48.35,11.79]];
@@ -999,12 +999,12 @@ function planKeys(){var out={},list=[],step=Math.min(7,Math.max(2,P.w*1.5)),half
 function planCells(){if(!route)return;var want=planKeys().filter(function(c){return !cells[LG+c.key]});if(!want.length)return;
  want=want.filter(function(c){return !queue.some(function(q){return q.key===c.key})});queue=queue.filter(function(q){return !cells[LG+q.key]}).concat(want);pumpQueue()}
 function abIcon(x){return L.divIcon({className:"",iconSize:[26,26],iconAnchor:[13,13],html:'<div class="ab">'+x+'</div>'})}
+var band=null;
+function bandUpdate(){if(!band||mode!=="plan")return;var c=map.getCenter(),mpp=40075016.686*Math.cos(rad(c.lat))/(256*Math.pow(2,map.getZoom()));band.setStyle({weight:Math.max(4,2*P.w*1000/mpp)})}
+map.on("zoomend",bandUpdate);
 function drawPlan(fit){if(!route)return;gPlan.clearLayers();gPath.setLatLngs([]);gCor.setLatLngs([]);gTrail.setLatLngs([]);
  L.polyline(route.pts,{color:"#ff4fd8",weight:4}).addTo(gPlan);
- var sp=Math.max(.2,P.w/4),sm=[],last=-1e9;for(var i=0;i<route.pts.length;i++){if(route.cum[i]-last>=sp||i===route.pts.length-1){sm.push(i);last=route.cum[i]}}
- var L1=[],R1=[];for(var j=0;j<sm.length;j++){var i2=sm[j],a=route.pts[Math.max(0,i2-1)],b=route.pts[Math.min(route.pts.length-1,i2+1)],bb=brg(a[0],a[1],b[0],b[1]),c=route.pts[i2];
-  L1.push(dest(c[0],c[1],(bb+270)%360,P.w));R1.push(dest(c[0],c[1],(bb+90)%360,P.w))}
- L.polygon(L1.concat(R1.reverse()),{color:"#4db8ff",weight:1,fillOpacity:.14}).addTo(gPlan);
+ band=L.polyline(route.pts,{color:"#4db8ff",weight:10,opacity:.2,lineCap:"round",lineJoin:"round",interactive:false}).addTo(gPlan);band.bringToBack();bandUpdate();
  L.marker([route.A.lat,route.A.lon],{icon:abIcon("A")}).bindTooltip(route.A.name,{className:"lbl",direction:"top",offset:[0,-10]}).addTo(gPlan);
  L.marker([route.B.lat,route.B.lon],{icon:abIcon("B")}).bindTooltip(route.B.name,{className:"lbl",direction:"top",offset:[0,-10]}).addTo(gPlan);
  if(fit)map.fitBounds(L.latLngBounds(route.pts),{padding:[30,30]})}
