@@ -991,7 +991,7 @@ async function slFill(arr){var need=[],noq=[],i;if(slErr<6)arr=arr.concat(Object
   if(SLC[p.qid]!==undefined)p.sl=SLC[p.qid];else if(need.indexOf(p.qid)<0)need.push(p.qid)}
  var jobs=[];for(i=0;i<need.length;i+=25)jobs.push({ids:need.slice(i,i+25)});for(i=0;i<noq.length;i+=25)jobs.push({ps:noq.slice(i,i+25)});
  await Promise.all(jobs.map(async function(jb){for(var tr=0;tr<2;tr++){try{
-  var url=jb.ids?wdUrl("&ids="+jb.ids.join("%7C")):wdUrl("&sites="+LG+"wiki&titles="+jb.ps.map(function(p){return encodeURIComponent(p.title)}).join("%7C")),j=await fetchJson(url,20000),en=j.entities||{};
+  var url=jb.ids?wdUrl("&ids="+jb.ids.join("%7C")):wdUrl("&sites="+LG+"wiki&titles="+jb.ps.map(function(p){return encodeURIComponent(p.title)}).join("%7C")),j=await fetchJson(url,10000),en=j.entities||{};
   if(jb.ids)jb.ids.forEach(function(q){SLC[q]=slCount(en[q]);var d=en[q]&&en[q].descriptions&&en[q].descriptions[LG];if(d)SLD[q]=d.value});
   else Object.keys(en).forEach(function(q){var e=en[q],sk=e.sitelinks&&e.sitelinks[LG+"wiki"];if(!sk)return;SLC["t:"+sk.title]=slCount(e);var d=e.descriptions&&e.descriptions[LG];if(d)SLD["t:"+sk.title]=d.value});
   slErr=0;return}catch(e){slErr++}}}));
