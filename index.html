@@ -1060,18 +1060,25 @@ function gcPts(a,b,n){var p1=rad(a[0]),l1=rad(a[1]),p2=rad(b[0]),l2=rad(b[1]),d=
 function steerPts(lat,lon,hd,dl,dn,tot){var step=Math.max(10,tot/380),pts=[[lat,lon]],h=hd,cur=[lat,lon],turn=2*step/10;
  for(var i=0;i<420;i++){var d=dist(cur[0],cur[1],dl,dn);if(d<=step*1.2)break;var bd=brg(cur[0],cur[1],dl,dn),df=((bd-h+540)%360)-180;h=(h+Math.max(-turn,Math.min(turn,df))+360)%360;cur=dest(cur[0],cur[1],h,step);pts.push(cur)}
  pts.push([dl,dn]);return pts}
-function lrUpdate(){if(mode!=="live"||!DST||!ac||ac.nohdg||ac.ground){if(LR){LR=null;if(gPlan)gPlan.clearLayers()}return}
+var gRt=null,rtKey=null,gRtFlown=null;
+function rtDraw(){if(!gRt)gRt=L.layerGroup().addTo(map);
+ if(!DST||mode!=="live"){if(rtKey!==null){gRt.clearLayers();rtKey=null;gRtFlown=null}return}
+ if(rtKey!==DST.id){gRt.clearLayers();rtKey=DST.id;gRtFlown=null;var o=DST.orig;
+  var from=o?[o.lat,o.lon]:(ac?[ac.lat,ac.lon]:null);
+  if(from){var dd=dist(from[0],from[1],DST.lat,DST.lon);L.polyline(gcPts(from,[DST.lat,DST.lon],Math.max(2,Math.min(300,Math.ceil(dd/20)))),{color:"#cfe3f7",weight:2,opacity:.55,dashArray:"6 8",interactive:false}).addTo(gRt)}
+  L.marker([DST.lat,DST.lon],{icon:aptIcon(DST.code,DST.name,true),zIndexOffset:500}).bindTooltip(DST.name+(DST.code?" ("+DST.code+")":""),{className:"lbl",direction:"top",offset:[0,-4]}).addTo(gRt);
+  if(o){L.marker([o.lat,o.lon],{icon:aptIcon(o.code,o.name,false),zIndexOffset:500}).bindTooltip(o.name+(o.code?" ("+o.code+")":""),{className:"lbl",direction:"top",offset:[0,-4]}).addTo(gRt);
+   gRtFlown=L.polyline([],{color:"#4db8ff",weight:4,opacity:.9,lineCap:"round",interactive:false}).addTo(gRt)}}
+ if(gRtFlown&&DST.orig&&ac){var od=dist(DST.orig.lat,DST.orig.lon,ac.lat,ac.lon);if(od>5)gRtFlown.setLatLngs(gcPts([DST.orig.lat,DST.orig.lon],[ac.lat,ac.lon],Math.max(2,Math.min(200,Math.ceil(od/15)))))}}
+function lrUpdate(){rtDraw();if(mode!=="live"||!DST||!ac||ac.nohdg||ac.ground){if(LR)LR=null;return}
  var tot=dist(ac.lat,ac.lon,DST.lat,DST.lon),dv=Math.abs(((brg(ac.lat,ac.lon,DST.lat,DST.lon)-ac.trk+540)%360)-180);
- if(tot<20||dv>45){if(LR){LR=null;gPlan.clearLayers()}return}
+ if(tot<20||dv>45){if(LR)LR=null;return}
  if(LR&&LR.dstId===DST.id&&dist(LR.pts[0][0],LR.pts[0][1],ac.lat,ac.lon)<2)return;
  var first=!LR||LR.dstId!==DST.id,n=Math.max(2,Math.min(400,Math.ceil(tot/10))),pts=steerPts(ac.lat,ac.lon,ac.trk,DST.lat,DST.lon,tot),cum=[0];
  for(var i=1;i<pts.length;i++)cum.push(cum[i-1]+dist(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1]));
  LR={id:++routeId,dstId:DST.id,pts:pts,cum:cum,total:cum[cum.length-1],A:{lat:ac.lat,lon:ac.lon,name:""},B:DST,mins:function(al){return al/Math.max(60,(ac.gs||400)*1.852)*60}};
- if(first){gPlan.clearLayers();gFlown=null;L.marker([DST.lat,DST.lon],{icon:aptIcon(DST.code,DST.name,true),zIndexOffset:500}).bindTooltip(DST.name+(DST.code?" ("+DST.code+")":""),{className:"lbl",direction:"top",offset:[0,-4]}).addTo(gPlan);
-  if(DST.orig){L.marker([DST.orig.lat,DST.orig.lon],{icon:aptIcon(DST.orig.code,DST.orig.name,false),zIndexOffset:500}).bindTooltip(DST.orig.name+(DST.orig.code?" ("+DST.orig.code+")":""),{className:"lbl",direction:"top",offset:[0,-4]}).addTo(gPlan);
-   gFlown=L.polyline([],{color:"#7fd0ff",weight:3,opacity:.75,dashArray:"2 7",lineCap:"round",interactive:false}).addTo(gPlan)}
-  ensureCells()}
- if(gFlown&&DST.orig){var od=dist(DST.orig.lat,DST.orig.lon,ac.lat,ac.lon);if(od>5)gFlown.setLatLngs(gcPts([DST.orig.lat,DST.orig.lon],[ac.lat,ac.lon],Math.max(2,Math.min(200,Math.ceil(od/15)))))}}
+ if(first)ensureCells()
+}
 async function dstLoad(fl){var man=$("dst").value.trim(),id=++routeId;
  try{if(man){var g=await geocode(man);DST={id:id,name:g.name,code:"",lat:g.lat,lon:g.lon,orig:null,man:1}}
   else{if(!fl)return;var c=routeCache[fl];if(c===undefined){var j=await fetchJson("https://api.adsbdb.com/v0/callsign/"+encodeURIComponent(fl),9000),r=j&&j.response&&j.response.flightroute,d=r&&r.destination;
@@ -1313,7 +1320,7 @@ function ttsSet(on){TTS=on;try{localStorage.setItem("ag_tts",on?"1":"0")}catch(e
 document.addEventListener("visibilitychange",function(){if(TTS&&!document.hidden&&navigator.wakeLock&&!wake){navigator.wakeLock.request("screen").then(function(w){wake=w}).catch(function(){})}});
 /* ---------- vezérlés ---------- */
 function ui(on){$("stop").style.display=on?"":"none"}
-function stopAll(){hudHide();DST=null;LR=null;dstQ="";PROF.key="";PROF.el=null;PROF.orig=null;profEl.style.display="none";said={};speakQ=0;cancelSpeech();planTok++;if(gPlan)gPlan.clearLayers();if(timer)clearInterval(timer);timer=null;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch)}gpsWatch=null;mode=null;polling=false;queue=[];fillOpts()}
+function stopAll(){hudHide();if(gRt){gRt.clearLayers();rtKey=null;gRtFlown=null}DST=null;LR=null;dstQ="";PROF.key="";PROF.el=null;PROF.orig=null;profEl.style.display="none";said={};speakQ=0;cancelSpeech();planTok++;if(gPlan)gPlan.clearLayers();if(timer)clearInterval(timer);timer=null;if(gpsWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(gpsWatch)}gpsWatch=null;mode=null;polling=false;queue=[];fillOpts()}
 function startLive(){var q=normQ($("q").value);if(!q)return;stopAll();failN=0;base=null;query=q;mode="live";ac=null;hist=[];pois={};cells={};if(gAc){map.removeLayer(gAc);gAc=null}
  setStat([["m","…"]]);ui(true);tickLive();timer=setInterval(tickLive,15000);
  try{history.replaceState(null,"","?q="+encodeURIComponent(q))}catch(e){}}
