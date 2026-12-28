@@ -752,6 +752,7 @@ footer a{color:var(--mut)}
 <label><span id="l_w"></span><select id="w"><option>5</option><option>10</option><option selected>15</option><option>25</option></select> <span id="uw">km</span></label>
 <label><span id="l_h"></span><select id="h"><option>100</option><option selected>200</option><option>350</option></select> <span id="uh">NM</span></label>
 <label><span id="l_t"></span><select id="tier"><option value="3">★★★</option><option value="2" selected>★★+</option><option value="1">★+</option><option value="0">∗</option></select></label>
+<label><span id="l_fk"></span><input id="fk" type="password" placeholder="X-Api-Key" autocomplete="off" style="text-transform:none;width:150px;flex:none;padding:4px 6px;font-size:13px"></label>
 <label><span id="l_px"></span><input id="px" type="text" placeholder="https://…workers.dev" autocomplete="off" style="text-transform:none;width:200px;flex:none;padding:4px 6px;font-size:13px"></label>
 <label><span id="l_vc"></span><select id="vc"><option value="noemi"></option><option value="tamas"></option><option value="device"></option></select></label>
 <button id="ttsd"></button>
@@ -782,21 +783,21 @@ footer a{color:var(--mut)}
 "use strict";
 /* ---------- szövegek ---------- */
 var TX={
-hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés",mock:"Mintarepülés",gps:"Saját helyzet (autó)",vc:"Hang",vnoemi:"Online – Noémi",vtamas:"Online – Tamás",vdev:"Eszköz hangja",onfail:"Az online hang nem érhető el, az eszköz hangját használom.",pickpoi:"Válassz ki egy látnivalót a listából vagy a térképen.",hAlt:"MAGASSÁG",hSpd:"SEBESSÉG",hTrk:"IRÁNY",hNext:"KÖVETKEZŐ",hLive:"ÉLŐ",hData:"ADAT",hDemo:"MINTA",hGps:"GPS",hNone:"nincs találat előtted",stale:"Az adatforrás most nem válaszol, újrapróbálom.",tts:"Felolvasás",ttsd:"Leírással",ttson:"Felolvasás bekapcsolva.",novoice:"Nincs magyar hang ezen az eszközön. Telepíts egyet a rendszer hangbeállításaiban.",px:"Közvetítő (proxy)",planb:"Útvonal A→B",pa:"Honnan (város, cím vagy koordináta)",pb:"Hová (város, cím vagy koordináta)",pcar:"Autó",pbike:"Kerékpár",pfoot:"Gyalog",pline:"Légvonal",pgo:"Tervezés",planning:"Útvonal tervezése…",geonf:"Nem találom ezt a helyet: ",routeerr:"Az útvonaltervező nem érhető el, vagy nincs útvonal. Próbáld légvonallal.",hr:"ó",here:"Saját helyzet beillesztése",plangps:"A helyzeted nem érhető el.",wait:"Várom az irányt: indulj el, vagy mozogj legalább néhány métert.",gpsdeny:"A helymeghatározás nem engedélyezett vagy nem elérhető. Engedélyezd a böngészőben (HTTPS-címen működik).",kmh:"km/h",you:"saját helyzet",stop:"Leállítás",lang:"Nyelv",w:"Sáv ±",h:"Előre",t:"Fontosság",fol:"Középen tart",sat:"Műhold",
+hu:{ttl:"AiROUND",ph:"Hívójel, rendszám vagy hex (pl. RYR4411)",go:"Követés",mock:"Mintarepülés",gps:"Saját helyzet (autó)",fk:"FlyItalyADSB kulcs",fkh:"Ingyenes API-kulcs a flyitalyadsb.com oldalon (e-mail-címmel, azonnal). Ezzel a gépkövetés közvetlenül a böngészőből megy.",vc:"Hang",vnoemi:"Online – Noémi",vtamas:"Online – Tamás",vdev:"Eszköz hangja",onfail:"Az online hang nem érhető el, az eszköz hangját használom.",pickpoi:"Válassz ki egy látnivalót a listából vagy a térképen.",hAlt:"MAGASSÁG",hSpd:"SEBESSÉG",hTrk:"IRÁNY",hNext:"KÖVETKEZŐ",hLive:"ÉLŐ",hData:"ADAT",hDemo:"MINTA",hGps:"GPS",hNone:"nincs találat előtted",stale:"Az adatforrás most nem válaszol, újrapróbálom.",tts:"Felolvasás",ttsd:"Leírással",ttson:"Felolvasás bekapcsolva.",novoice:"Nincs magyar hang ezen az eszközön. Telepíts egyet a rendszer hangbeállításaiban.",px:"Közvetítő (proxy)",planb:"Útvonal A→B",pa:"Honnan (város, cím vagy koordináta)",pb:"Hová (város, cím vagy koordináta)",pcar:"Autó",pbike:"Kerékpár",pfoot:"Gyalog",pline:"Légvonal",pgo:"Tervezés",planning:"Útvonal tervezése…",geonf:"Nem találom ezt a helyet: ",routeerr:"Az útvonaltervező nem érhető el, vagy nincs útvonal. Próbáld légvonallal.",hr:"ó",here:"Saját helyzet beillesztése",plangps:"A helyzeted nem érhető el.",wait:"Várom az irányt: indulj el, vagy mozogj legalább néhány métert.",gpsdeny:"A helymeghatározás nem engedélyezett vagy nem elérhető. Engedélyezd a böngészőben (HTTPS-címen működik).",kmh:"km/h",you:"saját helyzet",stop:"Leállítás",lang:"Nyelv",w:"Sáv ±",h:"Előre",t:"Fontosság",fol:"Középen tart",sat:"Műhold",
  empty:"Írj be egy hívójelet vagy rendszámot, vagy próbáld ki a mintarepülést.",loading:"Látnivalók keresése…",none:"Nincs találat a sávban. Próbáld nagyobb sávval vagy alacsonyabb fontossággal.",
  notfound:"Nem található ilyen gép. Lehet, hogy nem ad ADS-B jelet, vagy rossz a hívójel.",neterr:"A lekérés nem sikerült (hálózat vagy az ADS-B szolgáltatás).",
  lost:"Elveszett a jel",alt:"magasság",gs:"sebesség",trk:"irány",age:"adat kora",ground:"a földön",
  ahead:"előtted",under:"az útvonalodon",left:"balra",right:"jobbra",passed:"elhagytad",min:"perc",now:"most",km:"km",
  sample:"Mintaadat (nem valódi gép, a látnivalók példák)",wiki:"Wikipédia",more:"Tovább a Wikipédián",close:"×",
- src:"Adatok: ADS-B – adsb.lol, adsb.fi, adsb.one, helyek – Wikipédia (CC BY-SA), térkép – © OpenStreetMap, Esri, útvonal – OSRM, helykeresés – Nominatim. A pálya becslés: az aktuális irányból vetítve, kanyarokat nem ismer. Nem navigációs eszköz.",
+ src:"Adatok: ADS-B – FlyItalyADSB (CC BY-SA 4.0), adsb.lol, adsb.fi, adsb.one, helyek – Wikipédia (CC BY-SA), térkép – © OpenStreetMap, Esri, útvonal – OSRM, helykeresés – Nominatim. A pálya becslés: az aktuális irányból vetítve, kanyarokat nem ismer. Nem navigációs eszköz.",
  poi:"látnivaló",tick:"frissítés"},
-en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",mock:"Sample flight",gps:"My position (car)",vc:"Voice",vnoemi:"Online – Sonia",vtamas:"Online – Ryan",vdev:"Device voice",onfail:"The online voice is unavailable, using the device voice.",pickpoi:"Pick a sight from the list or on the map.",hAlt:"ALTITUDE",hSpd:"GROUND SPEED",hTrk:"TRACK",hNext:"NEXT",hLive:"LIVE",hData:"DATA",hDemo:"DEMO",hGps:"GPS",hNone:"nothing ahead",stale:"The data source is not responding, retrying.",tts:"Read aloud",ttsd:"With description",ttson:"Read-aloud is on.",novoice:"No English voice on this device. Install one in the system voice settings.",px:"Relay (proxy)",planb:"Route A→B",pa:"From (city, address or coordinates)",pb:"To (city, address or coordinates)",pcar:"Car",pbike:"Bike",pfoot:"On foot",pline:"Straight line",pgo:"Plan",planning:"Planning route…",geonf:"Cannot find this place: ",routeerr:"The route planner is unavailable or there is no route. Try the straight line.",hr:"h",here:"Insert my position",plangps:"Your position is not available.",wait:"Waiting for a heading: start moving, or move a few metres.",gpsdeny:"Location is not allowed or not available. Allow it in the browser (works on an HTTPS address).",kmh:"km/h",you:"my position",stop:"Stop",lang:"Language",w:"Width ±",h:"Ahead",t:"Importance",fol:"Keep centred",sat:"Satellite",
+en:{ttl:"AiROUND",ph:"Callsign, registration or hex (e.g. RYR4411)",go:"Follow",mock:"Sample flight",gps:"My position (car)",fk:"FlyItalyADSB key",fkh:"Free API key from flyitalyadsb.com (email only, instant). With it aircraft tracking works straight from the browser.",vc:"Voice",vnoemi:"Online – Sonia",vtamas:"Online – Ryan",vdev:"Device voice",onfail:"The online voice is unavailable, using the device voice.",pickpoi:"Pick a sight from the list or on the map.",hAlt:"ALTITUDE",hSpd:"GROUND SPEED",hTrk:"TRACK",hNext:"NEXT",hLive:"LIVE",hData:"DATA",hDemo:"DEMO",hGps:"GPS",hNone:"nothing ahead",stale:"The data source is not responding, retrying.",tts:"Read aloud",ttsd:"With description",ttson:"Read-aloud is on.",novoice:"No English voice on this device. Install one in the system voice settings.",px:"Relay (proxy)",planb:"Route A→B",pa:"From (city, address or coordinates)",pb:"To (city, address or coordinates)",pcar:"Car",pbike:"Bike",pfoot:"On foot",pline:"Straight line",pgo:"Plan",planning:"Planning route…",geonf:"Cannot find this place: ",routeerr:"The route planner is unavailable or there is no route. Try the straight line.",hr:"h",here:"Insert my position",plangps:"Your position is not available.",wait:"Waiting for a heading: start moving, or move a few metres.",gpsdeny:"Location is not allowed or not available. Allow it in the browser (works on an HTTPS address).",kmh:"km/h",you:"my position",stop:"Stop",lang:"Language",w:"Width ±",h:"Ahead",t:"Importance",fol:"Keep centred",sat:"Satellite",
  empty:"Enter a callsign or registration, or try the sample flight.",loading:"Looking for sights…",none:"Nothing found in the corridor. Try a wider corridor or lower importance.",
  notfound:"No such aircraft found. It may not transmit ADS-B, or the callsign is wrong.",neterr:"The request failed (network or the ADS-B service).",
  lost:"Signal lost",alt:"altitude",gs:"speed",trk:"track",age:"data age",ground:"on the ground",
  ahead:"ahead",under:"on your path",left:"left",right:"right",passed:"passed",min:"min",now:"now",km:"km",
  sample:"Sample data (not a real aircraft, sights are examples)",wiki:"Wikipedia",more:"Read more on Wikipedia",close:"×",
- src:"Data: ADS-B – adsb.lol, adsb.fi, adsb.one, places – Wikipedia (CC BY-SA), map – © OpenStreetMap, Esri, routes – OSRM, place search – Nominatim. The path is an estimate projected from the current track; it does not know about turns. Not a navigation tool.",
+ src:"Data: ADS-B – FlyItalyADSB (CC BY-SA 4.0), adsb.lol, adsb.fi, adsb.one, places – Wikipedia (CC BY-SA), map – © OpenStreetMap, Esri, routes – OSRM, place search – Nominatim. The path is an estimate projected from the current track; it does not know about turns. Not a navigation tool.",
  poi:"sights",tick:"update"}
 };
 var LG="hu";try{LG=localStorage.getItem("ag_lang")||((navigator.language||"hu").slice(0,2)==="hu"?"hu":"en")}catch(e){}
@@ -836,7 +837,7 @@ function applyLang(){
  $("ttl").textContent=t("ttl");$("q").placeholder=t("ph");$("go").textContent=t("go");$("mock").textContent=t("mock");$("stop").textContent=t("stop");
  $("l_lang").textContent=t("lang");$("l_w").textContent=t("w");$("l_h").textContent=t("h");$("l_t").textContent=t("t");
  $("fol").textContent=t("fol");$("sat").textContent=t("sat");$("foot").textContent=t("src");$("lang").value=LG;
- $("l_px").textContent=t("px");$("ttsd").textContent=t("ttsd");$("l_vc").textContent=t("vc");$("vc").options[0].textContent=t("vnoemi");$("vc").options[1].textContent=t("vtamas");$("vc").options[2].textContent=t("vdev");$("vc").value=VCe();$("det").setAttribute("data-ph",t("pickpoi"));$("ttsb").title=t("tts");$("gps").textContent=t("gps");$("planb").textContent=t("planb");$("pa").placeholder=t("pa");$("pb").placeholder=t("pb");$("pgo").textContent=t("pgo");$("pagps").title=t("here");$("pvu").textContent=t("kmh");
+ $("l_px").textContent=t("px");$("l_fk").textContent=t("fk");$("l_fk").parentNode.title=t("fkh");$("ttsd").textContent=t("ttsd");$("l_vc").textContent=t("vc");$("vc").options[0].textContent=t("vnoemi");$("vc").options[1].textContent=t("vtamas");$("vc").options[2].textContent=t("vdev");$("vc").value=VCe();$("det").setAttribute("data-ph",t("pickpoi"));$("ttsb").title=t("tts");$("gps").textContent=t("gps");$("planb").textContent=t("planb");$("pa").placeholder=t("pa");$("pb").placeholder=t("pb");$("pgo").textContent=t("pgo");$("pagps").title=t("here");$("pvu").textContent=t("kmh");
  ["car","bike","foot","line"].forEach(function(k,i){$("pp").options[i].textContent=t("p"+k)});fillOpts();$("tier").value=S.tier;renderAll()}
 function fillOpts(){var g=isG(),pl=isP(),W=pl?[1,2,3,5,10,15,25]:g?[1,2,3,5,10]:[5,10,15,25],Hh=g?[10,25,50,100]:[100,200,350];
  $("h").parentNode.style.display=pl?"none":"";$("fol").style.display=pl?"none":"";
@@ -858,19 +859,17 @@ function planeIcon(trk){return L.divIcon({className:"plane",iconSize:[34,34],ico
 
 /* ---------- ADS-B ---------- */
 var BASES=["https://api.adsb.lol/v2","https://opendata.adsb.fi/api/v2","https://api.adsb.one/v2"];
-var PX="";try{PX=localStorage.getItem("ag_px")||""}catch(e){}
+var PX="",FK="";try{PX=localStorage.getItem("ag_px")||"";FK=localStorage.getItem("ag_fk")||""}catch(e){}
 function bases(){var l=[],P=PX?PX.replace(/\/+$/,""):"";
+ if(FK)l.push({n:"flyitalyadsb",direct:true,key:true,h:{"X-Api-Key":FK},u:function(p){var m=/^\/(callsign|reg|hex)\/(.+)$/.exec(p);return "https://api.flyitalyadsb.com/v2/"+(m[1]==="hex"?"icao":m[1])+"/"+m[2]}});
  if(P)l.push({n:"relay",direct:false,u:function(p){return P+"/v2"+p}});
  BASES.forEach(function(b){l.push({n:b.split("/")[2].replace(/^(api|opendata)\./,""),direct:true,u:function(p){return b+p}})});
- var lol=BASES[0];
- l.push({n:"allorigins",direct:false,u:function(p){return "https://api.allorigins.win/raw?url="+encodeURIComponent(lol+p)}});
- l.push({n:"codetabs",direct:false,u:function(p){return "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(lol+p)}});
  return l}
 function kind(q){q=q.trim();if(/^[0-9A-F]{6}$/i.test(q)&&/[0-9]/.test(q)&&!/^[A-Z]{3}\d{1,4}$/i.test(q))return "hex";if(q.indexOf("-")>0)return "reg";return "callsign"}
 function normQ(q){q=q.trim().toUpperCase();return kind(q)==="reg"?q:q.replace(/[^A-Z0-9]/g,"")}
-function fetchJson(url,ms){return new Promise(function(res,rej){var c=new AbortController(),to=setTimeout(function(){c.abort()},ms||9000);
- fetch(url,{signal:c.signal}).then(function(r){clearTimeout(to);if(!r.ok)return r.text().then(function(tx){throw new Error("HTTP "+r.status+(tx&&tx.length<300?" ("+tx.replace(/\s+/g," ").trim()+")":""))});return r.json()}).then(res).catch(function(e){clearTimeout(to);rej(e)})})}
-function pickAc(j){var a=(j&&j.ac)||[];a=a.filter(function(x){return typeof x.lat==="number"&&typeof x.lon==="number"});
+function fetchJson(url,ms,hd){return new Promise(function(res,rej){var c=new AbortController(),to=setTimeout(function(){c.abort()},ms||9000);
+ fetch(url,hd?{signal:c.signal,headers:hd}:{signal:c.signal}).then(function(r){clearTimeout(to);if(!r.ok)return r.text().then(function(tx){throw new Error("HTTP "+r.status+(tx&&tx.length<300?" ("+tx.replace(/\s+/g," ").trim()+")":""))});return r.json()}).then(res).catch(function(e){clearTimeout(to);rej(e)})})}
+function pickAc(j){var a=(j&&j.ac)||(Array.isArray(j)?j:(j&&typeof j.lat==="number"?[j]:[]));a=a.filter(function(x){return typeof x.lat==="number"&&typeof x.lon==="number"});
  a.sort(function(p,q){return (p.seen_pos||0)-(q.seen_pos||0)});return a[0]||null}
 var IATA={SK:"SAS",FR:"RYR",W6:"WZZ",LH:"DLH",BA:"BAW",U2:"EZY",KL:"KLM",AF:"AFR",OS:"AUA",LO:"LOT",TK:"THY",LX:"SWR",AZ:"ITY",IB:"IBE",VY:"VLG",EW:"EWG",DY:"NOZ",EK:"UAE",QR:"QTR",AA:"AAL",UA:"UAL",DL:"DAL",AY:"FIN",SN:"BEL",TP:"TAP",A3:"AEE",LS:"EXS",TO:"TVF",HV:"TRA",PC:"PGT",VF:"VLG",EI:"EIN",WF:"WIF",DS:"EZS",EN:"DLA",QS:"TVS",OU:"CTN",JU:"ASL",RO:"ROT",FB:"LZB",BT:"BTI",KM:"AMC",SU:"AFL",TG:"THA",SQ:"SIA",QF:"QFA",EY:"ETD",MS:"MSR",AC:"ACA",LY:"ELY",TU:"TAR",AT:"RAM"};
 function cands(q){var m=/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/i.exec(q.trim()),out=[];if(m&&IATA[m[1].toUpperCase()]&&!/^[A-Z]{3}\d/i.test(q))out.push(IATA[m[1].toUpperCase()]+m[2].toUpperCase());out.push(q);return out}
@@ -879,11 +878,14 @@ async function probe(url){try{await fetch(url,{mode:"no-cors"});return "CORS"}ca
 async function pollLive(){
  var errs=[],BS=bases(),anyOk=false,qs=cands(query);
  for(var qi=0;qi<qs.length;qi++){var q=qs[qi],k=kind(q),path="/"+(k==="hex"?"hex":k==="reg"?"reg":"callsign")+"/"+encodeURIComponent(q),res=null;
-  var tries=BS.map(function(b){var url=b.u(path);return fetchJson(url,8000).then(function(j){return {j:j,b:b}}).catch(function(e){
+  var emptyN=0;
+  var tries=BS.map(function(b){var url=b.u(path);return fetchJson(url,8000,b.h).then(function(j){if(!pickAc(j)){emptyN++;throw new Error("empty")}return {j:j,b:b}}).catch(function(e){
+   if(e&&e.message==="empty")throw e;
+   if(b.key&&e&&e.message&&e.message.indexOf("HTTP 404")===0){emptyN++;throw e}
    var m=e&&e.message==="Failed to fetch"?(b.direct?"…":"blocked/offline"):(e&&e.message)||"?";
    if(b.direct&&m==="…"){return probe(url).then(function(r){errs.push(b.n+": "+r);throw e})}
    errs.push(b.n+": "+m);throw e})});
-  try{res=await Promise.any(tries)}catch(e){continue}
+  try{res=await Promise.any(tries)}catch(e){if(emptyN>0)anyOk=true;continue}
   anyOk=true;var a=pickAc(res.j);if(!a)continue;var g=a.alt_baro;
   failN=0;lastOk=Date.now();var smp={lat:a.lat,lon:a.lon,trk:(a.track!=null?a.track:(ac?ac.trk:0)),gs:a.gs||0,alt:(g==="ground"?0:(typeof g==="number"?g:(a.alt_geom||0))),ground:g==="ground",
    flight:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",hex:a.hex||"",age:a.seen_pos||0,vr:(a.baro_rate!=null?a.baro_rate:(a.geom_rate||0))};smp.t0=Date.now()-(smp.age*1000);base=smp;setAc(smp);drTick();return}
@@ -1165,6 +1167,7 @@ $("mock").onclick=startMock;$("gps").onclick=startGps;
 $("stop").onclick=function(){stopAll();ui(false);ac=null;route=null;if(gAc){map.removeLayer(gAc);gAc=null}gPath.setLatLngs([]);gCor.setLatLngs([]);gTrail.setLatLngs([]);setStat([]);renderList();$("det").style.display="none";$("det").innerHTML="";stopManual()};
 $("lang").onchange=function(){LG=this.value;saveSet();pois={};queue=[];applyLang();if(mode==="live"||mode==="gps"||mode==="plan")ensureCells()};
 ["w","h","tier"].forEach(function(id){$(id).onchange=function(){if(id==="w"&&isP())P.w=+this.value;else if(id!=="tier"&&isG())G[id]=+this.value;else S[id]=+this.value;saveSet();if(ac){draw();ensureCells();renderList()}}});
+$("fk").value=FK;$("fk").onchange=function(){FK=this.value.trim();try{localStorage.setItem("ag_fk",FK)}catch(e){}};
 $("px").value=PX;$("px").onchange=function(){PX=this.value.trim();try{localStorage.setItem("ag_px",PX)}catch(e){}$("vc").value=VCe()};
 $("optb").onclick=function(){$("opts").classList.toggle("open")};
 $("fol").onclick=function(){follow=!follow;this.className=follow?"on":"";if(follow&&ac)map.panTo([ac.lat,ac.lon])};
