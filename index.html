@@ -956,7 +956,7 @@ function statLine(){if(!ac||mode==="plan")return;var a=Math.round((Date.now()-la
  if(isG()){parts.push(["m",t("gs")+": <b>"+Math.round(ac.gs*1.852)+" "+t("kmh")+"</b>"]);parts.push(ac.nohdg?["wr",t("wait")]:["m",t("trk")+": <b>"+Math.round(ac.trk)+"°</b>"])}else{
  parts.push(["m",t("alt")+": <b>"+(ac.ground?t("ground"):Math.round(ac.alt/100)*100+" ft")+"</b>"]);
  parts.push(["m",t("gs")+": <b>"+Math.round(ac.gs)+" kt</b>"]);parts.push(["m",t("trk")+": <b>"+Math.round(ac.trk)+"°</b>"])}
- if(mode==="live")parts.push([a>30?"wr":"okc",t("age")+": "+(ac.age+a)+" s"]);else if(mode==="mock")parts.push(["wr",t("sample")]);
+ if(mode==="live")parts.push([a>30?"wr":"okc",t("age")+": "+Math.round(ac.age+a)+" s"]);else if(mode==="mock")parts.push(["wr",t("sample")]);
  setStat(parts)}
 
 /* ---------- saját helyzet (autó) ---------- */
