@@ -845,7 +845,7 @@ function bases(){return (PX?[PX.replace(/\/+$/,"")+"/v2"]:[]).concat(BASES)}
 function kind(q){q=q.trim();if(/^[0-9A-F]{6}$/i.test(q)&&/[0-9]/.test(q)&&!/^[A-Z]{3}\d{1,4}$/i.test(q))return "hex";if(q.indexOf("-")>0)return "reg";return "callsign"}
 function normQ(q){q=q.trim().toUpperCase();return kind(q)==="reg"?q:q.replace(/[^A-Z0-9]/g,"")}
 function fetchJson(url,ms){return new Promise(function(res,rej){var c=new AbortController(),to=setTimeout(function(){c.abort()},ms||9000);
- fetch(url,{signal:c.signal}).then(function(r){clearTimeout(to);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(res).catch(function(e){clearTimeout(to);rej(e)})})}
+ fetch(url,{signal:c.signal}).then(function(r){clearTimeout(to);if(!r.ok)return r.text().then(function(tx){throw new Error("HTTP "+r.status+(tx&&tx.length<300?" ("+tx.replace(/\s+/g," ").trim()+")":""))});return r.json()}).then(res).catch(function(e){clearTimeout(to);rej(e)})})}
 function pickAc(j){var a=(j&&j.ac)||[];a=a.filter(function(x){return typeof x.lat==="number"&&typeof x.lon==="number"});
  a.sort(function(p,q){return (p.seen_pos||0)-(q.seen_pos||0)});return a[0]||null}
 var IATA={SK:"SAS",FR:"RYR",W6:"WZZ",LH:"DLH",BA:"BAW",U2:"EZY",KL:"KLM",AF:"AFR",OS:"AUA",LO:"LOT",TK:"THY",LX:"SWR",AZ:"ITY",IB:"IBE",VY:"VLG",EW:"EWG",DY:"NOZ",EK:"UAE",QR:"QTR",AA:"AAL",UA:"UAL",DL:"DAL",AY:"FIN",SN:"BEL",TP:"TAP",A3:"AEE",LS:"EXS",TO:"TVF",HV:"TRA",PC:"PGT",VF:"VLG",EI:"EIN",WF:"WIF",DS:"EZS",EN:"DLA",QS:"TVS",OU:"CTN",JU:"ASL",RO:"ROT",FB:"LZB",BT:"BTI",KM:"AMC",SU:"AFL",TG:"THA",SQ:"SIA",QF:"QFA",EY:"ETD",MS:"MSR",AC:"ACA",LY:"ELY",TU:"TAR",AT:"RAM"};
