@@ -859,7 +859,13 @@ function planeIcon(trk){return L.divIcon({className:"plane",iconSize:[34,34],ico
 /* ---------- ADS-B ---------- */
 var BASES=["https://api.adsb.lol/v2","https://opendata.adsb.fi/api/v2","https://api.adsb.one/v2"];
 var PX="";try{PX=localStorage.getItem("ag_px")||""}catch(e){}
-function bases(){return (PX?[PX.replace(/\/+$/,"")+"/v2"]:[]).concat(BASES)}
+function bases(){var l=[],P=PX?PX.replace(/\/+$/,""):"";
+ if(P)l.push({n:"relay",direct:false,u:function(p){return P+"/v2"+p}});
+ BASES.forEach(function(b){l.push({n:b.split("/")[2].replace(/^(api|opendata)\./,""),direct:true,u:function(p){return b+p}})});
+ var lol=BASES[0];
+ l.push({n:"allorigins",direct:false,u:function(p){return "https://api.allorigins.win/raw?url="+encodeURIComponent(lol+p)}});
+ l.push({n:"codetabs",direct:false,u:function(p){return "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(lol+p)}});
+ return l}
 function kind(q){q=q.trim();if(/^[0-9A-F]{6}$/i.test(q)&&/[0-9]/.test(q)&&!/^[A-Z]{3}\d{1,4}$/i.test(q))return "hex";if(q.indexOf("-")>0)return "reg";return "callsign"}
 function normQ(q){q=q.trim().toUpperCase();return kind(q)==="reg"?q:q.replace(/[^A-Z0-9]/g,"")}
 function fetchJson(url,ms){return new Promise(function(res,rej){var c=new AbortController(),to=setTimeout(function(){c.abort()},ms||9000);
@@ -869,16 +875,18 @@ function pickAc(j){var a=(j&&j.ac)||[];a=a.filter(function(x){return typeof x.la
 var IATA={SK:"SAS",FR:"RYR",W6:"WZZ",LH:"DLH",BA:"BAW",U2:"EZY",KL:"KLM",AF:"AFR",OS:"AUA",LO:"LOT",TK:"THY",LX:"SWR",AZ:"ITY",IB:"IBE",VY:"VLG",EW:"EWG",DY:"NOZ",EK:"UAE",QR:"QTR",AA:"AAL",UA:"UAL",DL:"DAL",AY:"FIN",SN:"BEL",TP:"TAP",A3:"AEE",LS:"EXS",TO:"TVF",HV:"TRA",PC:"PGT",VF:"VLG",EI:"EIN",WF:"WIF",DS:"EZS",EN:"DLA",QS:"TVS",OU:"CTN",JU:"ASL",RO:"ROT",FB:"LZB",BT:"BTI",KM:"AMC",SU:"AFL",TG:"THA",SQ:"SIA",QF:"QFA",EY:"ETD",MS:"MSR",AC:"ACA",LY:"ELY",TU:"TAR",AT:"RAM"};
 function cands(q){var m=/^([A-Z0-9]{2})(\d{1,4}[A-Z]?)$/i.exec(q.trim()),out=[];if(m&&IATA[m[1].toUpperCase()]&&!/^[A-Z]{3}\d/i.test(q))out.push(IATA[m[1].toUpperCase()]+m[2].toUpperCase());out.push(q);return out}
 var failN=0;
+async function probe(url){try{await fetch(url,{mode:"no-cors"});return "CORS"}catch(e){return "offline"}}
 async function pollLive(){
  var errs=[],BS=bases(),anyOk=false,qs=cands(query);
- for(var qi=0;qi<qs.length;qi++){var q=qs[qi],k=kind(q),path="/"+(k==="hex"?"hex":k==="reg"?"reg":"callsign")+"/"+encodeURIComponent(q);
-  for(var i=0;i<BS.length;i++){
-   try{var j=await fetchJson(BS[i]+path);anyOk=true;var a=pickAc(j);
-    if(!a)break;
-    var g=a.alt_baro;
-    failN=0;lastOk=Date.now();var smp={lat:a.lat,lon:a.lon,trk:(a.track!=null?a.track:(ac?ac.trk:0)),gs:a.gs||0,alt:(g==="ground"?0:(typeof g==="number"?g:(a.alt_geom||0))),ground:g==="ground",
-     flight:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",hex:a.hex||"",age:a.seen_pos||0,vr:(a.baro_rate!=null?a.baro_rate:(a.geom_rate||0))};smp.t0=Date.now()-(smp.age*1000);base=smp;setAc(smp);drTick();return}
-   catch(e){errs.push(BS[i].split("/")[2].replace(/^(api|opendata)\\./,"")+": "+(e&&e.message==="Failed to fetch"?"blocked/offline":(e&&e.message)||"?"))}}}
+ for(var qi=0;qi<qs.length;qi++){var q=qs[qi],k=kind(q),path="/"+(k==="hex"?"hex":k==="reg"?"reg":"callsign")+"/"+encodeURIComponent(q),res=null;
+  var tries=BS.map(function(b){var url=b.u(path);return fetchJson(url,8000).then(function(j){return {j:j,b:b}}).catch(function(e){
+   var m=e&&e.message==="Failed to fetch"?(b.direct?"…":"blocked/offline"):(e&&e.message)||"?";
+   if(b.direct&&m==="…"){return probe(url).then(function(r){errs.push(b.n+": "+r);throw e})}
+   errs.push(b.n+": "+m);throw e})});
+  try{res=await Promise.any(tries)}catch(e){continue}
+  anyOk=true;var a=pickAc(res.j);if(!a)continue;var g=a.alt_baro;
+  failN=0;lastOk=Date.now();var smp={lat:a.lat,lon:a.lon,trk:(a.track!=null?a.track:(ac?ac.trk:0)),gs:a.gs||0,alt:(g==="ground"?0:(typeof g==="number"?g:(a.alt_geom||0))),ground:g==="ground",
+   flight:(a.flight||"").trim(),reg:a.r||"",type:a.t||"",hex:a.hex||"",age:a.seen_pos||0,vr:(a.baro_rate!=null?a.baro_rate:(a.geom_rate||0))};smp.t0=Date.now()-(smp.age*1000);base=smp;setAc(smp);drTick();return}
  if(ac){if(!anyOk)failN++;return}
  if(anyOk)setStat([["err",t("notfound")]]);else setStat([["err",t("neterr")],["m",esc(errs.join(" · "))]])}
 
