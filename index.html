@@ -1017,7 +1017,7 @@ function ensureCells(){if(mode==="plan"){planCells();return}if((mode!=="live"&&m
 
 /* ---------- lista és térkép ---------- */
 function tierLen(len){return len>=40000?3:len>=15000?2:len>=5000?1:0}
-var STRONG=/vár\b|várrom|kastély|palota|székesegyház|katedrális|bazilika|templom|kolostor|apátság|zsinagóga|mecset|múzeum|emlékmű|emlékhely|erőd|vízesés|kilátó|torony|híd\b|amfiteátrum|régészeti|világörökség|unesco|nemzeti park|állatkert|fürdő|csúcs|szurdok|barlang|sziget|városháza|színház|opera|stadion|skanzen|arborétum|botanikus|szobor|mauzóleum|világítótorony|tájvédelmi|természetvédelmi|castle|palace|cathedral|basilica|church|abbey|monastery|museum|monument|memorial|fortress|waterfall|lookout|tower|bridge|amphitheat|archaeolog|world heritage|national park|zoo\b|spa\b|peak|mountain|cave|island|town hall|theat|stadium|statue|mausoleum|lighthouse|botanical|nature reserve|landmark|ruins?\b|\bfort\b/i,
+var STRONG=/\btó\b|hegység|hegy\b|erdő|völgy|lake\b|forest|gorge|valley|vár\b|várrom|kastély|palota|székesegyház|katedrális|bazilika|templom|kolostor|apátság|zsinagóga|mecset|múzeum|emlékmű|emlékhely|erőd|vízesés|kilátó|torony|híd\b|amfiteátrum|régészeti|világörökség|unesco|nemzeti park|állatkert|fürdő|csúcs|szurdok|barlang|sziget|városháza|színház|opera|stadion|skanzen|arborétum|botanikus|szobor|mauzóleum|világítótorony|tájvédelmi|természetvédelmi|castle|palace|cathedral|basilica|church|abbey|monastery|museum|monument|memorial|fortress|waterfall|lookout|tower|bridge|amphitheat|archaeolog|world heritage|national park|zoo\b|spa\b|peak|mountain|cave|island|town hall|theat|stadium|statue|mausoleum|lighthouse|botanical|nature reserve|landmark|ruins?\b|\bfort\b/i,
  SETTLE=/település|község|\bváros|\bfalu|kisváros|járás|városrész|nagyközség|üdülőhely|village|town\b|municipality|settlement|commune|suburb|district of|neighbou?rhood|\bcity\b|hamlet|locality/i,
  TRIV=/üreg|zsomboly|víznyelő|hasadék|\d+\.\s*sz\.|kereszt\b|emlékkő|kopjafa|megállóhely|vasútállomás|buszmegálló|lakótelep|bérház|családi ház|iskola|óvoda|sportpálya|benzinkút|szálloda|panzió|étterem|railway station|bus stop|primary school|secondary school|kindergarten|housing estate|hotel\b|restaurant|football club|labdarúgó|egyesület|county|vármegye|megye\b|járás|district\b|province|region\b/i,
  SKIPD=/^(állam|ország|kontinens|régió|megye|vármegye|tartomány|szövetségi állam|főváros|földrész|country|state|continent|region|province|county)\b/i;
@@ -1028,15 +1028,15 @@ function tierOf(p){if(typeof p==="number")return tierLen(p);
   if(SKIPD.test(d))return -1;if(st&&!sg)return -1;
   if(TRIV.test(tt+" "+d)&&!sg)return Math.min(sc,0);
   if(sg){var r=sc;if(r<1&&(p.len||0)>=15000)r=1;if(STRONG.test(d)&&r<2&&(p.len||0)>=15000)r=2;return r}
-  return (STRONG.test(d)||STRONG.test(tt))?sc:Math.min(sc,1)}
+  return (STRONG.test(d)||STRONG.test(tt))?sc:0}
  if(p.sl===undefined||p.sl<0){var fl=tierLen(p.len||0);if(p.mock)return fl;
-  if(SKIPD.test(d)||SETTLE.test(d+" "+tt)||TRIV.test(tt+" "+d))return -1;
+  if(SKIPD.test(d)||SETTLE.test(d+" "+tt)||TRIV.test(tt+" "+d)||/\((település|község|város|Stadt|Gemeinde)/i.test(tt))return -1;
   if(STRONG.test(d)||STRONG.test(tt))return Math.min(fl,2);return 0}
  var sl=slScore(p);
  if(SKIPD.test(d))return -1;
  if(TRIV.test(tt+" "+d)&&!/világörökség|world heritage/i.test(d))return Math.min(sl,0);
- if(SETTLE.test(d)&&!STRONG.test(d)&&sl<3)return -1;
- if(!STRONG.test(d)&&!STRONG.test(tt)&&sl<2&&tierLen(p.len||0)<2)return Math.min(sl,0);
+ if((SETTLE.test(d+" "+tt)||/\((település|község|város|Stadt|Gemeinde)/i.test(tt))&&!STRONG.test(d))return -1;
+ if(!STRONG.test(d)&&!STRONG.test(tt))return 0;
  if(STRONG.test(d)&&sl<3&&(p.len||0)>=15000)sl=Math.max(sl,2);
  return sl}
 function pend(p){return !p.mock&&(p.sl===undefined||(p.qid&&p.cls===undefined))}
@@ -1060,7 +1060,7 @@ function renderList(){var ul=$("list"),em=$("empty");if(!ac){ul.innerHTML="";em.
  var loading=(mode==="live"||mode==="gps"||mode==="plan")&&(inflight>0||queue.length);
  em.style.display=(!items.length||loading||ac.nohdg)?"block":"none";em.textContent=ac.nohdg?t("wait"):loading?t("loading"):(items.length?"":t("none"));
  dbgUpdate();$("lcnt").textContent=items.length+" "+t("pcnt");drawPois(items);profTick(items)}
-var BUILD="12-30 18:46";
+var BUILD="12-30 18:47";
 function dbgUpdate(){var k=Object.keys(pois),n=0,a=0,b=0;k.forEach(function(x){var p=pois[x];n++;if(p.sl>=0)a++;if(p.cls)b++});$("dbg").textContent="build "+BUILD+" · "+n+" / "+a+" / "+b+" (wiki / nyelvszám / besorolás)"}
 function clearPois(){gPoi.clearLayers();mk={}}
 function drawPois(items){gPoi.clearLayers();mk={};items.forEach(function(it){var m=L.marker([it.p.lat,it.p.lon],{icon:L.divIcon({className:"",iconSize:[14,14],iconAnchor:[7,7],html:'<div class="poi t'+it.tr+(it.p.id===selId?" sel":"")+'" style="width:14px;height:14px"></div>'})});
