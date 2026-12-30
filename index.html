@@ -980,7 +980,7 @@ async function wikiCell(cell){
  var j=await fetchJson(url,12000),pg=(j.query&&j.query.pages)||{};
  Object.keys(pg).forEach(function(id){var p=pg[id],c=p.coordinates&&p.coordinates[0];if(!c)return;
   var key=LG+id;if(!pois[key])pois[key]={id:key,title:p.title,lat:c.lat,lon:c.lon,len:p.length||0,thumb:p.thumbnail?p.thumbnail.source:"",desc:p.description||"",qid:(p.pageprops&&p.pageprops.wikibase_item)||""}});
- await slFill(Object.keys(pg).map(function(id){return pois[LG+id]}).filter(Boolean))}
+ var cp=Object.keys(pg).map(function(id){return pois[LG+id]}).filter(Boolean);await slFill(cp);await clsFill(cp);renderList()}
 var SLC={},SLX=/^(commons|wikidata|meta|species|mediawiki|wikimania|incubator|outreach|foundation|strategy|sources?|wikiquote|wikibooks|wikinews|wikiversity|wikivoyage|wikisource|wikt)/;
 function slCount(e){var n=0,sl=(e&&e.sitelinks)||{};for(var k in sl){if(/wiki$/.test(k)&&!SLX.test(k.replace(/wiki$/,"")))n++}return n}
 var slErr=0;
@@ -993,11 +993,21 @@ async function slFill(arr){var need=[],noq=[],i;if(slErr<6)arr=arr.concat(Object
  await Promise.all(jobs.map(async function(jb){for(var tr=0;tr<2;tr++){try{
   var url=jb.ids?wdUrl("&ids="+jb.ids.join("%7C")):wdUrl("&sites="+LG+"wiki&titles="+jb.ps.map(function(p){return encodeURIComponent(p.title)}).join("%7C")),j=await fetchJson(url,10000),en=j.entities||{};
   if(jb.ids)jb.ids.forEach(function(q){SLC[q]=slCount(en[q]);var d=en[q]&&en[q].descriptions&&en[q].descriptions[LG];if(d)SLD[q]=d.value});
-  else Object.keys(en).forEach(function(q){var e=en[q],sk=e.sitelinks&&e.sitelinks[LG+"wiki"];if(!sk)return;SLC["t:"+sk.title]=slCount(e);var d=e.descriptions&&e.descriptions[LG];if(d)SLD["t:"+sk.title]=d.value});
+  else Object.keys(en).forEach(function(q){var e=en[q],sk=e.sitelinks&&e.sitelinks[LG+"wiki"];if(!sk)return;SLC["t:"+sk.title]=slCount(e);SQ["t:"+sk.title]=q;var d=e.descriptions&&e.descriptions[LG];if(d)SLD["t:"+sk.title]=d.value});
   slErr=0;return}catch(e){slErr++}}}));
- arr.forEach(function(p){var k=p.qid||"t:"+p.title;if(SLC[k]!==undefined){p.sl=SLC[k];if(!p.desc&&SLD[k])p.desc=SLD[k]}else if(p.sl===undefined)p.sl=-1});
+ arr.forEach(function(p){var k=p.qid||"t:"+p.title;if(!p.qid&&SQ[k])p.qid=SQ[k];if(SLC[k]!==undefined){p.sl=SLC[k];if(!p.desc&&SLD[k])p.desc=SLD[k]}else if(p.sl===undefined)p.sl=-1});
  if(typeof renderList==="function")renderList()}
-var SLD={};
+var SLD={},SQ={};
+var CLC={},SQS=["Q486972","Q15284"],SQG=["Q570116","Q9259","Q33506","Q16970","Q23413","Q16560","Q44539","Q34627","Q32815","Q35509","Q8502","Q34038","Q46169","Q179049","Q22698","Q4989906","Q839954","Q57821","Q12518","Q2065736","Q43501","Q167346","Q1107656"];
+async function clsFill(arr){var need=[],i;arr.forEach(function(p){if(p.cls!==undefined)return;if(!p.qid||p.mock){p.cls="";return}if(CLC[p.qid]!==undefined)p.cls=CLC[p.qid];else if(need.indexOf(p.qid)<0)need.push(p.qid)});
+ var ALL=SQS.concat(SQG),jobs=[];for(i=0;i<need.length;i+=60)jobs.push(need.slice(i,i+60));
+ await Promise.all(jobs.map(async function(ch){try{
+  var q="SELECT DISTINCT ?q ?c WHERE{VALUES ?q{"+ch.map(function(x){return "wd:"+x}).join(" ")+"} VALUES ?c{"+ALL.map(function(x){return "wd:"+x}).join(" ")+"} ?q wdt:P31/wdt:P279* ?c}",
+  j=await fetchJson("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(q),20000),m={};
+  ((j&&j.results&&j.results.bindings)||[]).forEach(function(b){var id=b.q.value.split("/").pop(),c=b.c.value.split("/").pop();m[id]=(m[id]||"")+(SQS.indexOf(c)>=0?"S":"G")});
+  ch.forEach(function(id){var v=m[id]||"",o=(v.indexOf("S")>=0?"S":"")+(v.indexOf("G")>=0?"G":"");CLC[id]=o||"-"})}catch(e){}}));
+ arr.forEach(function(p){if(p.cls!==undefined)return;p.cls=(p.qid&&CLC[p.qid]!==undefined)?CLC[p.qid]:""})}
+
 function pumpQueue(){while(inflight<4&&queue.length){var c=queue.shift();inflight++;(function(cell){
  wikiCell(cell).then(function(){cells[LG+cell.key]=1}).catch(function(){}).then(function(){inflight--;renderList();pumpQueue()})})(c)}}
 function ensureCells(){if(mode==="plan"){planCells();return}if((mode!=="live"&&mode!=="gps")||!ac||ac.nohdg)return;var want=cellKeys().filter(function(c){return !cells[LG+c.key]});
@@ -1012,7 +1022,12 @@ var STRONG=/vár\b|várrom|kastély|palota|székesegyház|katedrális|bazilika|t
  SKIPD=/^(állam|ország|kontinens|régió|megye|vármegye|tartomány|szövetségi állam|főváros|földrész|country|state|continent|region|province|county)\b/i;
 function slScore(p){var sl=p.sl,t=sl>=40?3:sl>=15?2:sl>=6?1:0;if(p.len>=60000&&t<3&&sl>=25)t=3;return t}
 function tierOf(p){if(typeof p==="number")return tierLen(p);
- var d=p.desc||"",tt=p.title||"";
+ var d=p.desc||"",tt=p.title||"",cl=p.cls;
+ if(cl&&cl!=="-"||cl==="-"){var st=cl.indexOf("S")>=0,sg=cl.indexOf("G")>=0,unk=(p.sl===undefined||p.sl<0),fl0=tierLen(p.len||0),sc=unk?Math.min(fl0,2):slScore(p);
+  if(SKIPD.test(d))return -1;if(st&&!sg)return -1;
+  if(TRIV.test(tt+" "+d)&&!sg)return Math.min(sc,0);
+  if(sg){var r=sc;if(r<1&&(p.len||0)>=15000)r=1;if(STRONG.test(d)&&r<2&&(p.len||0)>=15000)r=2;return r}
+  return (STRONG.test(d)||STRONG.test(tt))?sc:Math.min(sc,1)}
  if(p.sl===undefined||p.sl<0){var fl=tierLen(p.len||0);if(p.mock)return fl;
   if(SKIPD.test(d)||SETTLE.test(d+" "+tt)||TRIV.test(tt+" "+d))return -1;
   if(STRONG.test(d)||STRONG.test(tt))return Math.min(fl,2);return 0}
@@ -1023,7 +1038,7 @@ function tierOf(p){if(typeof p==="number")return tierLen(p);
  if(!STRONG.test(d)&&!STRONG.test(tt)&&sl<2&&tierLen(p.len||0)<2)return Math.min(sl,0);
  if(STRONG.test(d)&&sl<3&&(p.len||0)>=15000)sl=Math.max(sl,2);
  return sl}
-function pend(p){return !p.mock&&p.sl===undefined}
+function pend(p){return !p.mock&&(p.sl===undefined||(p.qid&&p.cls===undefined))}
 function stars(n){return n>=3?"★★★":n===2?"★★":n===1?"★":""}
 function lrProj(p){if(p._lid!==LR.id){p._lp=withLR(function(){return proj(p.lat,p.lon)});p._lid=LR.id}return p._lp}
 function collect(){if(mode==="plan")return collectPlan();if(!ac||ac.nohdg)return [];var src=mode==="mock"?mockPois:Object.keys(pois).map(function(k){return pois[k]}),out=[],gsk=Math.max(0.05,(ac.gs||0)*1.852/60),hmax=HK();
