@@ -1054,13 +1054,14 @@ function renderList(){var ul=$("list"),em=$("empty");if(!ac){ul.innerHTML="";em.
   var d=document.createElement("div");d.innerHTML='<div class="n"></div><div class="d"></div>';
   d.firstChild.textContent=it.p.title;var s=document.createElement("span");s.className="st";s.textContent=stars(it.tr);d.firstChild.appendChild(s);
   d.lastChild.textContent=sideTxt(it.cross)+(past?" · "+t("passed"):"");
+  if(/[?&]dbg=1/.test(location.search)){var dg=document.createElement("div");dg.style.cssText="font:11px monospace;color:#ffd466;word-break:break-all;margin-top:3px";dg.textContent="sl="+it.p.sl+" cls="+JSON.stringify(it.p.cls)+" len="+it.p.len+" q="+it.p.qid+" d="+JSON.stringify(it.p.desc||"");d.appendChild(dg)}
   var e=document.createElement("div");e.className="e";
   if(past)e.textContent="–";else if(mode==="plan"){e.innerHTML=fmtT(Math.round(it.eta))+"<small>"+(it.along<10?it.along.toFixed(1):Math.round(it.along))+" km</small>"}else{var m=Math.round(it.eta),dd=isG()?(it.along<10?it.along.toFixed(1):Math.round(it.along))+" km":Math.round(it.along/1.852)+" NM",et=(ac.gs<4&&isG())?"":(m<=0?t("now"):m+" "+t("min"));e.innerHTML=(et||dd)+(et?"<small>"+dd+"</small>":"")}
   li.appendChild(d);li.appendChild(e);li.onclick=function(){selectPoi(it.p.id,true)};ul.appendChild(li)});
  var loading=(mode==="live"||mode==="gps"||mode==="plan")&&(inflight>0||queue.length);
  em.style.display=(!items.length||loading||ac.nohdg)?"block":"none";em.textContent=ac.nohdg?t("wait"):loading?t("loading"):(items.length?"":t("none"));
  dbgUpdate();$("lcnt").textContent=items.length+" "+t("pcnt");drawPois(items);profTick(items)}
-var BUILD="12-30 18:47";
+var BUILD="12-30 19:05";
 function dbgUpdate(){var k=Object.keys(pois),n=0,a=0,b=0;k.forEach(function(x){var p=pois[x];n++;if(p.sl>=0)a++;if(p.cls)b++});$("dbg").textContent="build "+BUILD+" · "+n+" / "+a+" / "+b+" (wiki / nyelvszám / besorolás)"}
 function clearPois(){gPoi.clearLayers();mk={}}
 function drawPois(items){gPoi.clearLayers();mk={};items.forEach(function(it){var m=L.marker([it.p.lat,it.p.lon],{icon:L.divIcon({className:"",iconSize:[14,14],iconAnchor:[7,7],html:'<div class="poi t'+it.tr+(it.p.id===selId?" sel":"")+'" style="width:14px;height:14px"></div>'})});
