@@ -787,6 +787,7 @@ button.on{outline:0;border-color:var(--acc);background:#10375c;color:#fff}
 #optb{display:inline-block!important}
 #hud #hrt{display:none;margin-top:6px;font-size:13px;line-height:1.35;color:#cfe3f7;overflow:hidden;text-overflow:ellipsis}#hud #hrt span{color:#9fc5ea;font-size:12px}#hud #hrt b{color:#fff}
 .apt{position:relative;display:flex;align-items:center;gap:5px;transform:translate(-8px,-50%);white-space:nowrap;pointer-events:auto}.apt i{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #ff4fd8;box-shadow:0 0 0 3px rgba(255,79,216,.25);flex:none}.apt.o i{border-color:#4db8ff;box-shadow:0 0 0 3px rgba(77,184,255,.25)}.apt span{background:rgba(3,20,41,.9);border:1px solid #ff4fd8;color:#fff;font:700 12px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.6px;padding:3px 7px;border-radius:999px}.apt.o span{border-color:#4db8ff}
+#dbg{text-align:center;font-size:11px;color:#4f6a88;padding:0 8px 6px}
 #chips{display:flex;gap:0;border:1px solid #1d3d5e;border-radius:999px;overflow:hidden;background:#0b2036}
 #chips button{border:0;border-radius:0;padding:5px 12px;font-size:13px;background:transparent;color:#a9c0d8}
 #chips button+button{border-left:1px solid #1d3d5e}
@@ -826,7 +827,7 @@ button.on{outline:0;border-color:var(--acc);background:#10375c;color:#fff}
 <div id="lcol"><div id="lhead"><span id="lht"></span><div id="chips"><button data-t="3" id="c3"></button><button data-t="2" id="c2"></button><button data-t="0" id="chall"></button></div><span class="cnt" id="lcnt"></span></div><ul id="list"></ul><div id="empty"></div></div>
 <div id="det" data-ph=""></div>
 </main>
-<footer id="foot"></footer>
+<footer id="foot"></footer><div id="dbg"></div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -1058,7 +1059,9 @@ function renderList(){var ul=$("list"),em=$("empty");if(!ac){ul.innerHTML="";em.
   li.appendChild(d);li.appendChild(e);li.onclick=function(){selectPoi(it.p.id,true)};ul.appendChild(li)});
  var loading=(mode==="live"||mode==="gps"||mode==="plan")&&(inflight>0||queue.length);
  em.style.display=(!items.length||loading||ac.nohdg)?"block":"none";em.textContent=ac.nohdg?t("wait"):loading?t("loading"):(items.length?"":t("none"));
- $("lcnt").textContent=items.length+" "+t("pcnt");drawPois(items);profTick(items)}
+ dbgUpdate();$("lcnt").textContent=items.length+" "+t("pcnt");drawPois(items);profTick(items)}
+var BUILD="12-30 18:46";
+function dbgUpdate(){var k=Object.keys(pois),n=0,a=0,b=0;k.forEach(function(x){var p=pois[x];n++;if(p.sl>=0)a++;if(p.cls)b++});$("dbg").textContent="build "+BUILD+" · "+n+" / "+a+" / "+b+" (wiki / nyelvszám / besorolás)"}
 function clearPois(){gPoi.clearLayers();mk={}}
 function drawPois(items){gPoi.clearLayers();mk={};items.forEach(function(it){var m=L.marker([it.p.lat,it.p.lon],{icon:L.divIcon({className:"",iconSize:[14,14],iconAnchor:[7,7],html:'<div class="poi t'+it.tr+(it.p.id===selId?" sel":"")+'" style="width:14px;height:14px"></div>'})});
  m.bindTooltip(it.p.title,{direction:"top",className:"lbl",offset:[0,-6]});m.on("click",function(){selectPoi(it.p.id,true)});m.addTo(gPoi);mk[it.p.id]=m})}
